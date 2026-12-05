@@ -11,15 +11,19 @@ import Team from './components/Team'
 import Faq from './components/Faq'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import ScrollTop from './components/ScrollTop'
 import { useReveal } from './lib/useReveal'
+import { useScrollFx } from './lib/useScrollFx'
 
 // Page assembly only — all content lives in src/data/content.js
 // and each section is its own component under src/components/.
 export default function App() {
   useReveal()
+  useScrollFx()
   return (
     <>
       <a className="skip-link" href="#top">Skip to main content</a>
+      <div className="scroll-progress" aria-hidden="true" />
       <Navbar />
       <main id="top" tabIndex={-1}>
         <Hero />
@@ -35,6 +39,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ScrollTop />
     </>
   )
 }

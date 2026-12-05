@@ -2,13 +2,79 @@ import { useMemo, useState } from 'react'
 import { ESTIMATOR } from '../data/content'
 import { estimateFootprint, FIRST_STEPS } from '../lib/estimate'
 import { openCalendly } from '../lib/calendly'
+import { useAnimatedNumber } from '../lib/useAnimatedNumber'
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US')
 
+// Plain-language equivalents for the central estimate (presentation only —
+// the estimator arithmetic itself lives unchanged in src/lib/estimate.js).
+// US EPA: a typical passenger vehicle emits ≈ 4.6 t CO₂ per year.
+// One tree absorbs ≈ 21 kg CO₂ per year (commonly cited average).
+const CAR_T_PER_YEAR = 4.6
+const TREE_KG_PER_YEAR = 21
+
+const PART_COLORS = {
+  operations: '#c9da6b',
+  electricity: '#e08a4e',
+  travel: '#7fb5a3',
+}
+
+// Donut of the three emission sources. Segments are SVG circles whose
+// stroke-dash values transition in CSS as inputs change. Decorative for
+// assistive tech — the legend beside it carries the same figures as text.
+function Donut({ parts, total, animatedTotal }) {
+  const R = 80
+  const C = 2 * Math.PI * R
+  let acc = 0
+  return (
+    <div className="donut-wrap">
+      <svg className="donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle className="donut-track" cx="100" cy="100" r={R} />
+        {parts.map((p) => {
+          const frac = total > 0 ? p.tonnes / total : 0
+          const len = Math.max(0, frac * C - 3)
+          const dash = `${len} ${C - len}`
+          const offset = -acc * C
+          acc += frac
+          return (
+            <circle
+              key={p.id}
+              className="donut-seg"
+              cx="100"
+              cy="100"
+              r={R}
+              stroke={PART_COLORS[p.id]}
+              strokeDasharray={dash}
+              strokeDashoffset={offset}
+            />
+          )
+        })}
+      </svg>
+      <div className="donut-center" aria-hidden="true">
+        <span className="donut-total">{fmt(animatedTotal)}</span>
+        <span className="donut-unit">t CO₂e / year</span>
+      </div>
+    </div>
+  )
+}
+
+function LegendRow({ part, total }) {
+  const animated = useAnimatedNumber(part.tonnes)
+  const share = total > 0 ? Math.round((part.tonnes / total) * 100) : 0
+  return (
+    <li className="legend-row">
+      <span className="legend-dot" style={{ background: PART_COLORS[part.id] }} aria-hidden="true" />
+      <span className="legend-label">{part.label}</span>
+      <span className="legend-value" aria-hidden="true">{fmt(animated)} t · {share}%</span>
+      <span className="sr-only">{fmt(part.tonnes)} tonnes, {share} percent</span>
+    </li>
+  )
+}
+
 // Signature interaction: a working carbon-footprint estimator.
 // All inputs are native controls (keyboard + touch accessible), results
-// update live in an aria-live region, and the arithmetic lives in
-// src/lib/estimate.js. Clearly labelled as an estimate throughout.
+// update live, and the arithmetic lives in src/lib/estimate.js.
+// Clearly labelled as an estimate throughout.
 export default function Estimator() {
   const [sectorId, setSectorId] = useState(ESTIMATOR.sectors[0].id)
   const [employees, setEmployees] = useState(60)
@@ -20,7 +86,12 @@ export default function Estimator() {
     () => estimateFootprint({ perEmployee: sector.perEmployee, employees, kwh, flights }),
     [sector, employees, kwh, flights]
   )
-  const maxPart = Math.max(...result.parts.map((p) => p.tonnes), 1)
+
+  const animLow = useAnimatedNumber(result.low)
+  const animHigh = useAnimatedNumber(result.high)
+  const animTotal = useAnimatedNumber(result.total)
+  const cars = Math.max(1, Math.round(result.total / CAR_T_PER_YEAR))
+  const trees = Math.round((result.total * 1000) / TREE_KG_PER_YEAR)
 
   return (
     <section className="section" id="estimator">
@@ -88,25 +159,31 @@ export default function Estimator() {
             </div>
           </form>
 
-          <div className="estimator-result" aria-live="polite">
-            <p className="result-label">Estimated annual footprint</p>
-            <p className="result-range">
-              {fmt(result.low)}–{fmt(result.high)} <span>t CO₂e</span>
+          <div className="estimator-result">
+            <p className="sr-only" role="status">
+              Estimated annual footprint: {fmt(result.low)} to {fmt(result.high)} tonnes CO₂e.
+              Central estimate {fmt(result.total)} tonnes. Largest source: {result.parts[0].label}.
             </p>
-            <p className="result-mid">Central estimate: {fmt(result.total)} t CO₂e per year. This is an estimate, not a measured inventory.</p>
-            <div className="result-bars">
-              {result.parts.map((p) => (
-                <div className="result-bar" key={p.id}>
-                  <div className="result-bar-head">
-                    <span>{p.label}</span>
-                    <span>{fmt(p.tonnes)} t</span>
-                  </div>
-                  <div className="bar-track" aria-hidden="true">
-                    <div className="bar-fill" style={{ width: `${Math.max(3, (p.tonnes / maxPart) * 100)}%` }} />
-                  </div>
-                </div>
-              ))}
+            <div aria-hidden="true">
+              <p className="result-label">Estimated annual footprint</p>
+              <p className="result-range">
+                {fmt(animLow)}–{fmt(animHigh)} <span>t CO₂e</span>
+              </p>
+              <p className="result-mid">Central estimate: {fmt(animTotal)} t CO₂e per year. This is an estimate, not a measured inventory.</p>
             </div>
+            <div className="result-viz">
+              <Donut parts={result.parts} total={result.total} animatedTotal={animTotal} />
+              <ul className="legend">
+                {result.parts.map((p) => (
+                  <LegendRow key={p.id} part={p} total={result.total} />
+                ))}
+              </ul>
+            </div>
+            <p className="result-equiv">
+              For scale: the central estimate is roughly the yearly emissions of{' '}
+              <strong>{fmt(cars)} passenger cars</strong>, or what about{' '}
+              <strong>{fmt(trees)} trees</strong> absorb in a year.
+            </p>
             <h3 className="result-steps-title">Where to start: {result.parts[0].label.toLowerCase()}</h3>
             <ul className="result-steps">
               {FIRST_STEPS[result.largest].map((s) => (
@@ -116,7 +193,10 @@ export default function Estimator() {
             <a className="btn btn--dark" href="#contact" onClick={openCalendly}>
               Book a consultation
             </a>
-            <p className="result-note">{ESTIMATOR.factorsNote}</p>
+            <p className="result-note">
+              Equivalents use US EPA figures: a typical passenger vehicle emits about 4.6 t CO₂ per
+              year; one tree absorbs roughly 21 kg CO₂ per year. {ESTIMATOR.factorsNote}
+            </p>
           </div>
         </div>
       </div>

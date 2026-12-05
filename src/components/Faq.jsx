@@ -23,7 +23,7 @@ export default function Faq() {
                     onClick={() => setOpenIdx(open ? -1 : i)}
                   >
                     <span>{item.q}</span>
-                    <span aria-hidden="true">{open ? '−' : '+'}</span>
+                    <span className={`faq-icon${open ? ' faq-icon--open' : ''}`} aria-hidden="true">+</span>
                   </button>
                 </h3>
                 {open && (

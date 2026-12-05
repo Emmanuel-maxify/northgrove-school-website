@@ -101,6 +101,8 @@ export const SERVICES = {
       detail:
         'We collect utility, fuel, travel, procurement and waste data at source, apply current emission factors, and document every assumption. The output is an inventory your finance team can reconcile and an auditor can follow — plus reporting aligned to the frameworks your customers and regulators actually ask for.',
       deliverables: ['Scope 1–3 emissions inventory', 'Documented methods & factor sources', 'Disclosure-ready reporting pack'],
+      timeline: '6–10 weeks for a first inventory, then an annual rebuild on the same method.',
+      measurement: 'Activity data at source — meter readings, fuel receipts, travel records — each figure traced to its factor and assumption.',
     },
     {
       id: 'strategy',
@@ -109,6 +111,8 @@ export const SERVICES = {
       detail:
         'With a real baseline in place, we model reduction levers across energy, fleet, buildings and supply chain, and sequence them into a plan with owners, dates and expected tonnes attached. Targets are set against the baseline we measured, so progress can be checked rather than asserted.',
       deliverables: ['Ranked reduction roadmap', 'Costed measures with expected tonnes', 'Target-setting support'],
+      timeline: 'Starts alongside the first report, from week 8; the roadmap itself is sequenced over 1–3 years.',
+      measurement: 'Every lever is modelled in expected tonnes against the measured baseline, so progress is checked, not asserted.',
     },
     {
       id: 'energy',
@@ -117,6 +121,8 @@ export const SERVICES = {
       detail:
         'We assess where energy is actually used, find the waste, and evaluate on-site generation, green tariffs and power purchase agreements on evidence — including what each option does and does not let you claim. Procurement comes last in the sequence, on purpose.',
       deliverables: ['Energy use assessment', 'Electrification & efficiency plan', 'Procurement options appraisal'],
+      timeline: 'Assessment in 4–6 weeks; efficiency measures usually land within the first two quarters.',
+      measurement: 'Meter and interval data before and after each measure — savings are read off the meter, not the brochure.',
     },
     {
       id: 'supply-chain',
@@ -125,6 +131,8 @@ export const SERVICES = {
       detail:
         'Scope 3 is usually the largest share and the worst data. We help you move key suppliers from spend-based estimates to reported data, and redesign material flows — reuse, repair, take-back, recycled inputs — where the numbers show they matter.',
       deliverables: ['Supplier data programme', 'Hotspot analysis by category', 'Circularity pilot design'],
+      timeline: 'Hotspot analysis in the first month; supplier data collection runs category by category over 6–12 months.',
+      measurement: 'The share of category emissions based on supplier-reported data — that percentage is the progress metric.',
     },
   ],
 }
@@ -132,6 +140,7 @@ export const SERVICES = {
 export const PROCESS = {
   eyebrow: 'How it works',
   heading: 'A fixed sequence, because the order is the credibility.',
+  note: 'Each stage depends on the one before it. Skip the measurement and the reporting is guesswork; skip the reporting and the reductions cannot be evidenced. Select a stage to see where it sits in the sequence.',
   steps: [
     {
       title: 'Measure',

@@ -29,7 +29,16 @@ no greenwashing, estimates labelled as estimates, claims last.
 - **Signature interaction:** a working carbon-footprint estimator
   (sector, employees, electricity, flights → estimated t CO₂e range,
   breakdown and recommended first steps), clearly labelled as an
-  estimate. Arithmetic lives in `src/lib/estimate.js`.
+  estimate. Arithmetic lives in `src/lib/estimate.js`. Results count up
+  as inputs change, with an animated SVG donut of the three sources and
+  plain-language equivalents (passenger cars / trees, US EPA factors).
+- **Interaction & motion layer:** staggered scroll reveals; animated
+  contour rings and a slow drift/parallax in the hero; a services
+  explorer showing timeline + measurement detail per service; a
+  scroll-driven process progression (sticky heading, advancing rail,
+  selectable stages); topic filters on Insights; a reading-progress bar
+  and back-to-top control. All CSS/WAAPI — no animation library — and
+  everything honours `prefers-reduced-motion`.
 - **Booking:** consultations book through the owner's Calendly
   ("Book a consultation") via `src/lib/calendly.js`.
 
@@ -39,7 +48,8 @@ no greenwashing, estimates labelled as estimates, claims last.
 - `src/components/` — one component per section (Navbar, Hero, Problem,
   Services, Process, Estimator, Approach, Work, Insights, Team, Faq,
   Contact, Footer, BrandMark).
-- `src/lib/` — Calendly helper, estimator logic, scroll-reveal hook.
+- `src/lib/` — Calendly helper, estimator logic, scroll-reveal hook,
+  animated-number hook, scroll-effects hook.
 - `src/App.jsx` — page assembly only.
 
 ## Run

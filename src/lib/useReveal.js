@@ -9,6 +9,15 @@ export function useReveal() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     document.documentElement.classList.add('js-reveal')
     const els = document.querySelectorAll('.reveal')
+    // Stagger siblings that share a parent (grids, hero copy, lists) so a
+    // section arrives as a sequence rather than a single block.
+    const seen = new Map()
+    els.forEach((el) => {
+      const parent = el.parentElement
+      const idx = seen.get(parent) || 0
+      seen.set(parent, idx + 1)
+      el.style.transitionDelay = `${Math.min(idx, 4) * 90}ms`
+    })
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
       { threshold: 0.12 }

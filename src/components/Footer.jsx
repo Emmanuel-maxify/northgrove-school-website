@@ -32,9 +32,19 @@ export default function Footer() {
           <p>{COMPANY.location}</p>
         </div>
       </div>
+      <div className="wrap footer-big reveal" aria-hidden="true">
+        <svg className="footer-rings" viewBox="0 0 440 440" fill="none" focusable="false">
+          {[196, 158, 120, 84, 50].map((r) => (
+            <circle key={r} cx="220" cy="220" r={r} />
+          ))}
+          <path d="M60 300c50-70 95-100 140-100s80 25 105 65" />
+        </svg>
+        <p className="footer-word">Northgrove</p>
+      </div>
       <div className="wrap footer-base">
         <p>© {new Date().getFullYear()} {COMPANY.name}. {COMPANY.descriptor}.</p>
         <p>Carbon, measured properly.</p>
+        <a className="footer-top" href="#top">Back to top ↑</a>
       </div>
     </footer>
   )
