@@ -19,9 +19,8 @@ export default function Visit() {
         </div>
         <p className="visit-alt">
           Prefer email? Write to <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a> or
-          call <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a>. Note: the Calendly page
-          used here is the school's booking page placeholder for this concept site — connect the
-          school's real Calendly account before launch.
+          call <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a>. Bookings are taken
+          through our Calendly page and confirmed by email.
         </p>
       </div>
     </section>

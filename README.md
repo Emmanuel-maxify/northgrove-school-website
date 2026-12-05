@@ -17,7 +17,7 @@ Import this repository in Vercel (framework preset: Vite, build command `npm run
 - **Navbar:** utility bar (admissions phone/email, Safeguarding, Term Dates, Parent Portal), glass main nav with brand mark, active-section highlighting, scroll shadow, and a mobile hamburger menu.
 - **Content (standard school conventions):** Head's welcome, Vision/Mission/Values, Academics by stage with exam results in context, Admissions (3 steps, named officer, key dates, fees explained — schedule on request), Term Dates, Safeguarding with named DSL, Policies, News, Parent Voices, FAQ.
 - **Images:** Nigerian/African pupils and staff (stock photography).
-- **Booking:** Calendly — popup widget on every "Book a visit" button and an inline Calendly embed in the Visit section. The Calendly URL is a placeholder for the school's booking page (`src/App.jsx`, `CALENDLY_URL`) — replace it with the school's real Calendly link before launch.
+- **Booking:** Calendly — popup widget on every "Book a visit" button and an inline Calendly embed in the Visit section. Bookings use the owner's own Calendly account — the "30 Minute Meeting" event type (`https://calendly.com/emmanuelblue123/30min`), set as `CALENDLY_URL` in `src/data/content.js`.
 - **Type:** Bricolage Grotesque / Newsreader / Karla, body text 18.5px for parent readability.
 
 Content is illustrative/concept content.

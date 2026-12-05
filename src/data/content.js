@@ -1,7 +1,8 @@
 // Central content for the Northgrove School website.
 // Edit text, images, dates and links here — components only handle layout and interaction.
 
-export const CALENDLY_URL = 'https://calendly.com/northgrove-admissions/school-tour'
+// The owner's own Calendly account (Emmanuel Ayomide) — "30 Minute Meeting" event type.
+export const CALENDLY_URL = 'https://calendly.com/emmanuelblue123/30min'
 
 export const SCHOOL = {
   name: 'Northgrove School',
