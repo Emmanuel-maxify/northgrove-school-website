@@ -1,27 +1,42 @@
 import { CALENDLY_URL, SCHOOL } from '../data/content'
+import { openCalendly } from '../lib/calendly'
 
 export default function Visit() {
   return (
-    <section id="visit" style={{ background: 'var(--paper2)' }}>
-      <div className="wrap">
-        <p className="eyebrow">Visit Us</p>
-        <h2>Book a visit on Calendly</h2>
-        <p className="lede">
-          Choose a date and time that suits your family. Visits last about 45 minutes, children are
-          welcome, and the Admissions Office receives your booking immediately.
-        </p>
-        <div className="calendly-box">
-          <div
-            className="calendly-inline-widget"
-            data-url={CALENDLY_URL}
-            style={{ minWidth: 320, height: 660 }}
-          />
+    <section id="visit" className="section" aria-labelledby="visit-heading">
+      <div className="wrap visit-grid reveal">
+        <div className="visit-copy">
+          <p className="eyebrow">Visit</p>
+          <h2 id="visit-heading">See Northgrove on a school morning</h2>
+          <p>
+            The most useful visit is an ordinary one: classes in session, students
+            moving between them, lunch in the dining hall. Tours run on school
+            mornings throughout the fall and winter and are led by a member of the
+            admission team with two student ambassadors.
+          </p>
+          <ul className="check-list">
+            <li>Private family tours, about 45 minutes, on school mornings</li>
+            <li>Fall Open House — Sunday, October 18, 2026, 1:00–4:00 p.m.</li>
+            <li>Winter Open House — Sunday, December 6, 2026, 1:00–4:00 p.m.</li>
+            <li>Student visit days for applicants to Grades 6–12, arranged after you inquire</li>
+          </ul>
+          <div className="hero-actions">
+            <a className="btn btn-accent btn-lg" href={CALENDLY_URL} onClick={openCalendly}>Schedule a Tour</a>
+            <a className="btn btn-outline btn-lg" href={`mailto:${SCHOOL.admissionsEmail}`}>Email Admissions</a>
+          </div>
         </div>
-        <p className="visit-alt">
-          Prefer email? Write to <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a> or
-          call <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a>. Bookings are taken
-          through our Calendly page and confirmed by email.
-        </p>
+        <div className="visit-card">
+          <h3>The Admission Office</h3>
+          <address>
+            {SCHOOL.address.map((line) => <span key={line}>{line}<br /></span>)}
+          </address>
+          <p>
+            <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a><br />
+            <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a>
+          </p>
+          <p>{SCHOOL.officeHours}</p>
+          <p className="visit-person">{SCHOOL.directorOfAdmissions}</p>
+        </div>
       </div>
     </section>
   )

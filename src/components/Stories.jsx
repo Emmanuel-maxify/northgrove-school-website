@@ -4,28 +4,30 @@ import { STORIES } from '../data/content'
 export default function Stories() {
   const [index, setIndex] = useState(0)
   const story = STORIES[index]
-
   return (
-    <section className="stories" id="stories">
-      <div className="wrap">
-        <p className="eyebrow">Parent Voices</p>
-        <h2>What our parents say</h2>
-        <div className="tabs" role="tablist" aria-label="Parent stories">
+    <section className="section section-alt" aria-labelledby="stories-heading">
+      <div className="wrap stories-wrap reveal">
+        <p className="eyebrow">In their words</p>
+        <h2 id="stories-heading" className="sr-only">Voices from the Northgrove community</h2>
+        <blockquote className="story" aria-live="polite">
+          <p>&ldquo;{story.quote}&rdquo;</p>
+          <footer>
+            <span className="story-who">{story.who}</span>
+            <span className="story-role">{story.role}</span>
+          </footer>
+        </blockquote>
+        <div className="story-nav" role="group" aria-label="Choose a story">
           {STORIES.map((s, i) => (
             <button
-              key={s.label}
-              className="tab"
-              role="tab"
-              aria-selected={index === i}
+              key={s.who} type="button"
+              className={i === index ? 'story-dot selected' : 'story-dot'}
+              aria-pressed={i === index}
+              aria-label={`Story from ${s.who}`}
               onClick={() => setIndex(i)}
             >
-              {s.label}
+              {s.who}
             </button>
           ))}
-        </div>
-        <div className="story-card">
-          <blockquote>{story.quote}</blockquote>
-          <p className="who"><b>{story.who}</b> · {story.role}</p>
         </div>
       </div>
     </section>

@@ -1,83 +1,62 @@
-import { useEffect, useState } from 'react'
-import { NAV_ITEMS, SCHOOL } from '../data/content'
+import { useState } from 'react'
+import { NAV_ITEMS, PORTALS, SCHOOL } from '../data/content'
 import { openCalendly } from '../lib/calendly'
-import BrandMark from './BrandMark'
+
+export function Crest() {
+  return (
+    <svg className="crest" viewBox="0 0 44 52" aria-hidden="true" focusable="false">
+      <path d="M22 1 41 8v18c0 12-8 20-19 25C11 46 3 38 3 26V8Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
+      <path d="M22 11v29M12 23h20" stroke="currentColor" strokeWidth="2.4" />
+      <path d="M12 23c4-1 7-4 8-8M32 23c-4-1-7-4-8-8" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  )
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('')
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8)
-      let current = ''
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id)
-        if (el && el.getBoundingClientRect().top <= 160) current = item.id
-      }
-      setActive(current)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+  const close = () => setOpen(false)
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header className="site-header">
       <div className="utility-bar">
-        <div className="wrap">
-          <span>
-            Admissions Office: <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a>
-            {' · '}
-            <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a>
-          </span>
-          <span className="utility-links">
-            <a href="#safeguarding">Safeguarding</a>
-            <a href="#dates">Term Dates</a>
-            <a href="#visit">Parent Portal</a>
-          </span>
+        <div className="wrap utility-in">
+          <p className="utility-school">{SCHOOL.tagline} · {SCHOOL.location}</p>
+          <nav aria-label="Quick links">
+            <ul className="utility-links">
+              {PORTALS.map((p) => (
+                <li key={p.label}><a href={p.href}>{p.label}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
-
-      <div className="main-nav">
-        <div className="wrap">
-          <a className="brand" href="#top" aria-label="Northgrove School — home">
-            <BrandMark />
+      <div className="main-bar">
+        <div className="wrap main-in">
+          <a className="brand" href="#top" onClick={close} aria-label="Northgrove School — home">
+            <Crest />
             <span className="brand-text">
-              Northgrove<small>School · Lekki, Lagos · Est. 2009</small>
+              <span className="brand-name">Northgrove</span>
+              <span className="brand-sub">School · Est. 1964</span>
             </span>
           </a>
-
-          <nav className="nav-links" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.id} href={item.href} className={active === item.id ? 'active' : ''}>
-                {item.label}
-              </a>
-            ))}
+          <button
+            className="menu-btn" type="button" aria-expanded={open}
+            aria-controls="primary-nav" onClick={() => setOpen(!open)}
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
+          <nav id="primary-nav" className={open ? 'primary-nav open' : 'primary-nav'} aria-label="Primary">
+            <ul className="nav-list">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}><a href={item.href} onClick={close}>{item.label}</a></li>
+              ))}
+            </ul>
+            <div className="nav-actions">
+              <a className="btn btn-ghost" href="#admissions" onClick={close}>Inquire</a>
+              <a className="btn btn-solid" href="#visit" onClick={(e) => { close(); openCalendly(e) }}>Schedule a Tour</a>
+              <a className="btn btn-accent" href="#admissions" onClick={close}>Apply</a>
+            </div>
           </nav>
-
-          <div className="nav-cta">
-            <a className="btn" href="#visit" onClick={openCalendly}>Book a visit ↗</a>
-            <button
-              className="menu-btn"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              {open ? '✕' : '☰'}
-            </button>
-          </div>
         </div>
-
-        {open && (
-          <nav className="mobile-menu" aria-label="Mobile navigation">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.id} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
-            ))}
-            <a href="#visit" onClick={(e) => { setOpen(false); openCalendly(e) }}>Book a visit ↗</a>
-          </nav>
-        )}
       </div>
     </header>
   )

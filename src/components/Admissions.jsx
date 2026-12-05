@@ -1,66 +1,69 @@
-import { KEY_DATES, SCHOOL } from '../data/content'
-
-const STEPS = [
-  {
-    title: 'Visit the school',
-    text: 'Join an open morning or book a private tour during term time — visits are booked through Calendly below. Children are welcome at every visit.',
-  },
-  {
-    title: 'Apply and assess',
-    text: 'Complete the application form. Your child spends a taster day with us and completes an age-appropriate assessment.',
-  },
-  {
-    title: 'Offer of a place',
-    text: 'Offers are made within five school days of assessment. Places are accepted by completing the acceptance form and paying the enrolment deposit.',
-  },
-]
+import { ADMISSIONS, SCHOOL } from '../data/content'
+import { openCalendly } from '../lib/calendly'
 
 export default function Admissions() {
+  const { steps, keyDates, tuition, aid } = ADMISSIONS
   return (
-    <section id="admissions" style={{ background: 'var(--paper2)' }}>
-      <div className="wrap">
-        <p className="eyebrow">Admissions</p>
-        <h2>Joining Northgrove</h2>
-        <div className="two">
-          <div>
-            <ol className="steps">
-              {STEPS.map((step) => (
-                <li key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="contact-card">
-              <h3>Admissions Office</h3>
-              <p>
-                {SCHOOL.admissionsOfficer}<br />
-                Telephone: <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a><br />
-                Email: <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a><br />
-                Office hours: {SCHOOL.officeHours}
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h3 style={{ marginBottom: 12 }}>Fees</h3>
-            <p style={{ color: 'var(--grey)' }}>
-              Northgrove is a fee-paying school. Fees are reviewed annually by the Board of Governors
-              and cover tuition, lunch, textbooks and standard co-curricular activities. The current
-              fee schedule, payment plans and our sibling and scholarship policies are provided with
-              the prospectus and are available on request from the Admissions Office. Bursaries are
-              awarded on a means-tested basis.
-            </p>
-            <h3 style={{ margin: '26px 0 12px' }}>Key dates — 2027 entry</h3>
-            <table aria-label="Admissions key dates">
+    <section id="admissions" className="section section-dark" aria-labelledby="admissions-heading">
+      <div className="wrap reveal">
+        <p className="eyebrow eyebrow-light">Admissions</p>
+        <h2 id="admissions-heading">Inquire. Visit. Apply.</h2>
+        <p className="section-lede lede-light">
+          Three steps, in that order — and a team whose job is to make each one
+          clear. Questions at any point: {SCHOOL.directorOfAdmissions}, at{' '}
+          <a className="dark-link" href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a>{' '}
+          or <a className="dark-link" href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a>.
+        </p>
+        <ol className="steps">
+          {steps.map((s) => (
+            <li className="step" key={s.n}>
+              <span className="step-n" aria-hidden="true">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              {s.n === '2'
+                ? <a className="btn btn-light" href="#visit" onClick={openCalendly}>{s.action}</a>
+                : <a className="btn btn-light" href="#visit">{s.action}</a>}
+            </li>
+          ))}
+        </ol>
+        <div className="adm-grid">
+          <div className="adm-block">
+            <h3>Key dates, 2027–28 admission</h3>
+            <table className="dates-table">
               <tbody>
-                <tr><th>Event</th><th>Date</th></tr>
-                {KEY_DATES.map((d) => (
-                  <tr key={d.event}><td>{d.event}</td><td>{d.date}</td></tr>
+                {keyDates.map((d) => (
+                  <tr key={d.event}><th scope="row">{d.event}</th><td>{d.date}</td></tr>
                 ))}
               </tbody>
             </table>
+            <p className="adm-note">{ADMISSIONS.entryPoints}</p>
           </div>
+          <div className="adm-block">
+            <h3>Tuition, 2026–27</h3>
+            <table className="dates-table">
+              <tbody>
+                {tuition.map((t) => (
+                  <tr key={t.band}><th scope="row">{t.band}</th><td>{t.amount}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="adm-note">{ADMISSIONS.tuitionNote}</p>
+          </div>
+        </div>
+        <div className="aid-block">
+          <div className="aid-copy">
+            <h3>Financial aid</h3>
+            <p>{aid.text}</p>
+            <p className="adm-note">{aid.note}</p>
+          </div>
+          <dl className="aid-facts">
+            {aid.facts.map((f) => (
+              <div className="aid-fact" key={f.label}>
+                <dd>{f.value}</dd>
+                <dt>{f.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

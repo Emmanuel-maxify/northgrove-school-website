@@ -1,12 +1,14 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Welcome from './components/Welcome'
-import DoorFinder from './components/DoorFinder'
+import Divisions from './components/Divisions'
 import Academics from './components/Academics'
+import ArtsAthletics from './components/ArtsAthletics'
+import StudentLife from './components/StudentLife'
 import Admissions from './components/Admissions'
-import { TermDates, Safeguarding, News, Faq } from './components/InfoSections'
-import Stories from './components/Stories'
 import Visit from './components/Visit'
+import Stories from './components/Stories'
+import { NewsCalendar, Giving, Faq } from './components/InfoSections'
 import Footer from './components/Footer'
 import { useReveal } from './lib/useReveal'
 
@@ -21,15 +23,16 @@ export default function App() {
       <main id="top" tabIndex={-1}>
         <Hero />
         <Welcome />
-        <DoorFinder />
+        <Divisions />
         <Academics />
+        <ArtsAthletics />
+        <StudentLife />
         <Admissions />
-        <TermDates />
-        <Safeguarding />
-        <News />
-        <Stories />
-        <Faq />
         <Visit />
+        <Stories />
+        <NewsCalendar />
+        <Giving />
+        <Faq />
       </main>
       <Footer />
     </>

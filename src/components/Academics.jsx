@@ -1,73 +1,32 @@
-import { useRef, useState } from 'react'
-import { STAGES } from '../data/content'
-import { openCalendly } from '../lib/calendly'
-
-const KEYS = Object.keys(STAGES)
+import { ACADEMICS, IMAGES } from '../data/content'
 
 export default function Academics() {
-  const [stage, setStage] = useState('early')
-  const tabRefs = useRef({})
-  const s = STAGES[stage]
-
-  const onKeyDown = (e) => {
-    const i = KEYS.indexOf(stage)
-    let next = null
-    if (e.key === 'ArrowRight') next = KEYS[(i + 1) % KEYS.length]
-    if (e.key === 'ArrowLeft') next = KEYS[(i - 1 + KEYS.length) % KEYS.length]
-    if (e.key === 'Home') next = KEYS[0]
-    if (e.key === 'End') next = KEYS[KEYS.length - 1]
-    if (next) { e.preventDefault(); setStage(next); tabRefs.current[next]?.focus() }
-  }
-
   return (
-    <section id="academics" className="academics">
-      <div className="wrap">
-        <div className="reveal">
-          <p className="eyebrow">Academics</p>
-          <h2>What happens behind each door</h2>
-          <p className="lede">
-            Children join us at three and leave us at eighteen. Each stage has its own head,
-            its own classrooms and its own door — Clay for Early Years, Teal for Primary,
-            Violet for Secondary — and a curriculum designed for that age, building on the
-            stage before.
-          </p>
-        </div>
-
-        <div className="tabs" role="tablist" aria-label="School stages" onKeyDown={onKeyDown}>
-          {KEYS.map((key) => (
-            <button
-              key={key}
-              ref={(el) => { tabRefs.current[key] = el }}
-              className="tab" data-stage={key} role="tab" id={`tab-${key}`}
-              aria-selected={stage === key} aria-controls={`panel-${key}`}
-              tabIndex={stage === key ? 0 : -1}
-              onClick={() => setStage(key)}
-            >
-              {STAGES[key].label}
-            </button>
+    <section id="academics" className="section" aria-labelledby="academics-heading">
+      <div className="wrap reveal">
+        <p className="eyebrow">Academics</p>
+        <h2 id="academics-heading">A curriculum planned as one course of study</h2>
+        <p className="section-lede">{ACADEMICS.intro}</p>
+        <div className="dept-grid">
+          {ACADEMICS.departments.map((dept) => (
+            <article className="dept" key={dept.name}>
+              <h3>{dept.name}</h3>
+              <p>{dept.text}</p>
+            </article>
           ))}
         </div>
-
-        <div className="panel" data-stage={stage} role="tabpanel" id={`panel-${stage}`} aria-labelledby={`tab-${stage}`}>
-          <div className="arch-frame">
-            <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
+        <div className="college-block">
+          <figure className="college-photo">
+            <img src={IMAGES.graduation.src} alt={IMAGES.graduation.alt} loading="lazy" decoding="async" />
+          </figure>
+          <div className="college-copy">
+            <h3>College Counseling &amp; Matriculation</h3>
+            <p>{ACADEMICS.collegeCounseling}</p>
+            <p className="matric-label">College matriculation, Classes of 2021–2025 (selected)</p>
+            <ul className="matric-list">
+              {ACADEMICS.matriculation.map((c) => <li key={c}>{c}</li>)}
+            </ul>
           </div>
-          <div className="panel-body">
-            <h3>{s.title} <span className="panel-door">· {s.door}</span></h3>
-            <p>{s.text}</p>
-            <ul>{s.list.map((item) => <li key={item}>{item}</li>)}</ul>
-            <a className="btn" href="#visit" onClick={openCalendly}>Book a visit</a>
-          </div>
-        </div>
-
-        <div className="results reveal">
-          <h3>Examination results, in context</h3>
-          <p>
-            In 2026, <b>94% of our WAEC entries were graded A1–C6</b>, and all Secondary pupils who
-            sat Cambridge Checkpoint assessments achieved scores at or above the international
-            average. Full results by subject, with cohort sizes, are published in the Academics
-            section of our prospectus and are available from the school office.
-          </p>
         </div>
       </div>
     </section>

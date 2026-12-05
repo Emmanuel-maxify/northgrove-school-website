@@ -1,47 +1,51 @@
-import { SCHOOL } from '../data/content'
+import { NAV_ITEMS, PORTALS, SCHOOL } from '../data/content'
 import { openCalendly } from '../lib/calendly'
-import BrandMark from './BrandMark'
+import { Crest } from './Navbar'
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="wrap">
-        <div className="foot-grid">
-          <div>
-            <a className="brand" href="#top">
-              <BrandMark />
-              <span className="brand-text">
-                Northgrove<small>School · Lekki, Lagos · Est. 2009</small>
-              </span>
-            </a>
-            <p style={{ marginTop: 14 }}>
-              {SCHOOL.address.map((line) => (
-                <span key={line}>{line}<br /></span>
-              ))}
-            </p>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <ul>
-              <li>Admissions: {SCHOOL.admissionsPhone}</li>
-              <li>{SCHOOL.admissionsEmail}</li>
-              <li>Office: Mon–Fri, 8.00am–4.30pm</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Quick links</h3>
-            <ul>
-              <li><a href="#dates">Term dates</a></li>
-              <li><a href="#safeguarding">Safeguarding &amp; policies</a></li>
-              <li><a href="#admissions">Admissions</a></li>
-              <li><a href="#visit" onClick={openCalendly}>Book a visit (Calendly)</a></li>
-            </ul>
-          </div>
+    <footer id="footer-contact" className="site-footer">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <p className="footer-logo"><Crest /> Northgrove School</p>
+          <address>
+            {SCHOOL.address.map((line) => <span key={line}>{line}<br /></span>)}
+          </address>
+          <p>
+            <a href={SCHOOL.phoneHref}>{SCHOOL.phone}</a><br />
+            <a href={`mailto:${SCHOOL.officeEmail}`}>{SCHOOL.officeEmail}</a>
+          </p>
         </div>
-        <div className="foot-note">
-          © 2026 Northgrove School. Registered in Nigeria. This website is a concept demonstration,
-          built with React and Vite.
+        <nav aria-label="Footer">
+          <h3>Explore</h3>
+          <ul>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Community">
+          <h3>Community</h3>
+          <ul>
+            {PORTALS.map((p) => (
+              <li key={p.label}><a href={p.href}>{p.label}</a></li>
+            ))}
+            <li><a href="#student-life">Counseling &amp; Wellness</a></li>
+            <li><a href="#academics">College Counseling</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Admissions</h3>
+          <p>
+            <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a><br />
+            <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a>
+          </p>
+          <p>{SCHOOL.officeHours}</p>
+          <a className="btn btn-light" href="#visit" onClick={openCalendly}>Schedule a Tour</a>
         </div>
+      </div>
+      <div className="wrap footer-base">
+        <p>© 2026 Northgrove School. Northgrove admits students of any race, color, national and ethnic origin to all the rights, privileges, programs and activities generally accorded or made available to students at the school.</p>
       </div>
     </footer>
   )

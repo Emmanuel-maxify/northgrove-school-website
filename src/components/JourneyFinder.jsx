@@ -1,4 +1,4 @@
-// The Journey Finder was replaced by the Door Finder in the
-// "Open Doors" rebuild. This file remains only as a re-export so the
-// repository carries no dead component; App.jsx imports DoorFinder.
-export { default } from './DoorFinder'
+// Retired: the Journey Finder (and its successor, the Door Finder) were
+// replaced by the Division Explorer (Divisions.jsx) in the American-market
+// rebuild. Stub kept only because the snapshot push cannot delete files.
+export default function JourneyFinder() { return null }

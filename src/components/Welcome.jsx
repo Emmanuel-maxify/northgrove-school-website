@@ -1,54 +1,48 @@
 import { IMAGES } from '../data/content'
 
-const VALUES = [
-  {
-    title: 'Our Vision',
-    text: 'To raise confident, compassionate and capable young people who contribute meaningfully to Nigeria and the wider world.',
-  },
-  {
-    title: 'Our Mission',
-    text: 'To provide an excellent, well-rounded education in a safe and caring environment, where every child is known and every talent is nurtured.',
-  },
-  {
-    title: 'Our Values',
-    text: 'Integrity, curiosity, kindness, perseverance and service — practised daily, not just displayed on a wall.',
-  },
-]
-
 export default function Welcome() {
   return (
-    <section className="welcome" id="welcome">
-      <div className="wrap">
-        <p className="eyebrow">From the Head of School</p>
-        <h2>A welcome from Mrs Okonkwo</h2>
-        <div className="welcome-grid">
-          <div className="arch-frame">
-            <img src={IMAGES.head.src} alt={IMAGES.head.alt} loading="lazy" decoding="async" />
-          </div>
-          <div>
-            <p>Choosing a school is one of the most important decisions a family makes, and I am glad you are taking the time to learn about ours.</p>
+    <section id="about" className="section" aria-labelledby="welcome-heading">
+      <div className="wrap welcome-grid reveal">
+        <figure className="welcome-photo">
+          <img src={IMAGES.head.src} alt={IMAGES.head.alt} loading="lazy" decoding="async" />
+          <figcaption>Dr. Sarah Whitfield, Head of School since 2019.</figcaption>
+        </figure>
+        <div className="welcome-copy">
+          <p className="eyebrow">About Northgrove</p>
+          <h2 id="welcome-heading">A welcome from the Head of School</h2>
+          <p>
+            Choosing a school is one of the most consequential decisions a family makes,
+            and it should be made slowly, in person, with real classrooms in front of you.
+            So let me tell you plainly what you will find here.
+          </p>
+          <p>
+            Northgrove is a school of 640 students, deliberately kept small enough that
+            no child is anonymous. Our teachers are specialists who stay — the average
+            tenure on this faculty is eleven years — and our program is planned as one
+            course of study from PreK to Grade 12, so nothing your child learns is an
+            accident of which building they happen to be in.
+          </p>
+          <p>
+            We hold two beliefs at once: that children rise to serious expectations,
+            and that they do so best in a place where they are genuinely known. Come
+            and see whether we are right. Spend a morning with us, sit in our classes,
+            and ask our students the hard questions.
+          </p>
+          <p className="signature">
+            <span className="sig-name">Dr. Sarah Whitfield</span>
+            <span className="sig-role">Head of School</span>
+          </p>
+          <div className="mission-block">
+            <h3>Our mission</h3>
             <p>
-              At Northgrove, we believe children learn best when they feel <b>known, safe and stretched</b>.
-              Our teachers know every child in their care — their strengths, their worries, and what makes
-              them light up. From that knowledge comes teaching that is personal, expectations that are high,
-              and a community that feels like family.
+              Northgrove School educates students in PreK through Grade 12 to think
+              clearly, act with integrity, and contribute to their communities —
+              in classrooms where every student is known well and challenged honestly.
             </p>
-            <p>
-              We are proud of our examination results, and prouder still of the young people who earn them:
-              courteous, curious and ready for the world beyond our gates. The best way to understand
-              Northgrove is to visit us on an ordinary school day. You will be very welcome.
-            </p>
-            <p className="sig">Mrs Adaeze Okonkwo<br /><span>Head of School</span></p>
+            <h3>Our values</h3>
+            <p className="values-line">Integrity · Curiosity · Responsibility · Kindness · Courage</p>
           </div>
-        </div>
-        <div className="values">
-          {VALUES.map((v) => (
-            <div className="value" key={v.title}>
-              <span className="value-arch" aria-hidden="true" />
-              <h3>{v.title}</h3>
-              <p>{v.text}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
