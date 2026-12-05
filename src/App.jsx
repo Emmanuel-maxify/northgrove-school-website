@@ -1,14 +1,15 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Welcome from './components/Welcome'
-import Divisions from './components/Divisions'
-import Academics from './components/Academics'
-import ArtsAthletics from './components/ArtsAthletics'
-import StudentLife from './components/StudentLife'
-import Admissions from './components/Admissions'
-import Visit from './components/Visit'
-import Stories from './components/Stories'
-import { NewsCalendar, Giving, Faq } from './components/InfoSections'
+import Problem from './components/Problem'
+import Services from './components/Services'
+import Process from './components/Process'
+import Estimator from './components/Estimator'
+import Approach from './components/Approach'
+import Work from './components/Work'
+import Insights from './components/Insights'
+import Team from './components/Team'
+import Faq from './components/Faq'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { useReveal } from './lib/useReveal'
 
@@ -22,17 +23,16 @@ export default function App() {
       <Navbar />
       <main id="top" tabIndex={-1}>
         <Hero />
-        <Welcome />
-        <Divisions />
-        <Academics />
-        <ArtsAthletics />
-        <StudentLife />
-        <Admissions />
-        <Visit />
-        <Stories />
-        <NewsCalendar />
-        <Giving />
+        <Problem />
+        <Services />
+        <Process />
+        <Estimator />
+        <Approach />
+        <Work />
+        <Insights />
+        <Team />
         <Faq />
+        <Contact />
       </main>
       <Footer />
     </>

@@ -1,5 +1,4 @@
-// Retired in the American-market rebuild (Dec 2026): the "Open Doors"
-// Door Finder was replaced by the Division Explorer (Divisions.jsx).
-// This stub remains because the GitHub snapshot push cannot delete files;
+// Retired component from a previous version of this site.
+// Kept as an empty stub because the snapshot push cannot delete files;
 // nothing imports it.
-export default function DoorFinder() { return null }
+export default function Retired() { return null }

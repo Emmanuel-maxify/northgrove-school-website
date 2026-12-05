@@ -1,324 +1,311 @@
-// Central content for the Northgrove School website.
-// Edit text, images, dates and links here — components only handle layout and interaction.
+// Central content for the Northgrove sustainability consultancy website.
+// Edit text, images and links here — components only handle layout and interaction.
 //
-// Northgrove is a fictional demonstration school. All people, dates, figures
+// Northgrove is a fictional concept brand. All people, figures, engagements
 // and contact details below are its own consistent placeholder content,
-// written to the pattern of professional US independent-school websites
-// (see ~/workspace/design-expert-training/12-american-school-website-research.md).
+// written for this demonstration. Nothing here describes a real company,
+// a real client, or a real-world result.
 
-// The owner's own Calendly account (Emmanuel Ayomide) — "30 Minute Meeting" event type,
-// used here as the tour-booking route and labelled "Schedule a Tour".
+// The owner's own Calendly account (Emmanuel Ayomide) — "30 Minute Meeting"
+// event type, used as the consultation-booking route, labelled
+// "Book a consultation" throughout.
 export const CALENDLY_URL = 'https://calendly.com/emmanuelblue123/30min'
 
-export const SCHOOL = {
-  name: 'Northgrove School',
-  tagline: 'An independent PreK–12 day school',
-  location: 'Nashville, Tennessee',
-  address: ['Northgrove School', '1200 Northgrove Lane', 'Nashville, TN 37215'],
-  phone: '(615) 555-0140',
-  phoneHref: 'tel:+16155550140',
-  admissionsPhone: '(615) 555-0142',
-  admissionsPhoneHref: 'tel:+16155550142',
-  admissionsEmail: 'admissions@northgroveschool.org',
-  officeEmail: 'office@northgroveschool.org',
-  officeHours: 'Monday–Friday, 7:45 a.m. – 4:30 p.m.',
-  headOfSchool: 'Dr. Sarah Whitfield',
-  directorOfAdmissions: 'Mr. James Okafor, Director of Admission & Financial Aid',
+export const COMPANY = {
+  name: 'Northgrove',
+  descriptor: 'Sustainability consultancy',
+  tagline: 'Carbon, measured properly.',
+  location: 'Austin, Texas',
+  email: 'hello@northgrove.example',
+  phone: '(512) 555-0164',
+  phoneHref: 'tel:+15125550164',
+  address: ['Northgrove', '400 Congress Ave, Suite 1200', 'Austin, TX 78701'],
 }
 
+// Minimal single-row navigation: five section links + one CTA.
 export const NAV_ITEMS = [
-  { href: '#about', label: 'About', id: 'about' },
-  { href: '#divisions', label: 'Divisions', id: 'divisions' },
-  { href: '#academics', label: 'Academics', id: 'academics' },
-  { href: '#arts-athletics', label: 'Arts & Athletics', id: 'arts-athletics' },
-  { href: '#student-life', label: 'Student Life', id: 'student-life' },
-  { href: '#admissions', label: 'Admissions', id: 'admissions' },
-  { href: '#news', label: 'News & Calendar', id: 'news' },
+  { href: '#services', label: 'Services', id: 'services' },
+  { href: '#approach', label: 'Approach', id: 'approach' },
+  { href: '#estimator', label: 'Estimator', id: 'estimator' },
+  { href: '#work', label: 'Work', id: 'work' },
+  { href: '#insights', label: 'Insights', id: 'insights' },
 ]
 
-export const PORTALS = [
-  { label: 'Parent Portal', href: '#footer-contact' },
-  { label: 'Student Portal', href: '#footer-contact' },
-  { label: 'Calendar', href: '#news' },
-  { label: 'Giving', href: '#giving' },
-]
-
-const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
+const U = (id, w = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
 
 export const IMAGES = {
   hero: {
-    src: U('photo-1544717297-fa95b6ee9643', 1600),
-    alt: 'A Northgrove student smiling on campus, holding her books',
+    src: U('photo-1466611653911-95081537e5b7', 1800),
+    alt: 'Wind turbines on open grassland at dusk',
   },
-  head: {
-    src: U('photo-1531123897727-8f129e1688ce', 800),
-    alt: 'Dr. Sarah Whitfield, Head of School',
+  approach: {
+    src: U('photo-1441974231531-c6227db76b6e', 1400),
+    alt: 'Sunlight through a mature forest canopy',
   },
-  campus: {
-    src: U('photo-1541339907198-e08756dedf3f'),
-    alt: 'The main academic building on the Northgrove campus',
+  solar: {
+    src: U('photo-1509391366360-2e959784a276', 1200),
+    alt: 'Rows of solar panels under a clear sky',
   },
-  arts: {
-    src: U('photo-1514320291840-2e0a9bf2a9ae'),
-    alt: 'Northgrove students performing in the school orchestra',
+  buildings: {
+    src: U('photo-1486406146926-c627a92ad1ab', 1200),
+    alt: 'Glass office buildings seen from street level',
   },
-  athletics: {
-    src: U('photo-1461896836934-ffe607ba8211'),
-    alt: 'Northgrove athletes training on the track',
+  logistics: {
+    src: U('photo-1586528116311-ad8dd3c8310d', 1200),
+    alt: 'A warehouse aisle stacked with goods awaiting shipment',
   },
-  graduation: {
-    src: U('photo-1523050854058-8df90110c9f1'),
-    alt: 'Members of the senior class at Commencement',
-  },
-}
-
-export const FAST_FACTS = [
-  { value: '1964', label: 'Founded' },
-  { value: '640', label: 'Students, PreK–Grade 12' },
-  { value: '8:1', label: 'Student–teacher ratio' },
-  { value: '16', label: 'Average class size' },
-  { value: '42', label: 'Acre wooded campus' },
-  { value: '100%', label: 'Graduates attending college' },
-]
-
-// Divisions — Lower / Middle / Upper School, each its own school within the school.
-export const DIVISIONS = {
-  lower: {
-    id: 'lower',
-    label: 'Lower School',
-    grades: 'PreK – Grade 5',
-    head: 'Mrs. Emily Hart, Head of Lower School',
-    img: U('photo-1509062522246-3755977927d7'),
-    alt: 'Lower School students working together in a classroom',
-    intro:
-      'The Lower School is built on a simple conviction: children learn best when they are known well and given real work to do. Reading, writing and mathematics are taught carefully and daily; science, Spanish, art, music and physical education are part of every week, not extras.',
-    points: [
-      'Two teachers in every PreK–Grade 2 classroom; average class size of 14',
-      'Daily phonics-based reading instruction and a library at the center of the building',
-      'Spanish from Kindergarten; weekly science lab and garden classroom',
-      'Entry points: PreK and Kindergarten, with limited places in Grades 1–5',
-    ],
-    next: 'Most Lower School families begin with a morning tour, when classes are in session.',
-  },
-  middle: {
-    id: 'middle',
-    label: 'Middle School',
-    grades: 'Grades 6 – 8',
-    head: 'Mr. David Chen, Head of Middle School',
-    img: U('photo-1577896851231-70ef18881754'),
-    alt: 'Middle School students learning together in class',
-    intro:
-      'Middle School is designed for the years when students change fastest. Every student has an advisor they meet daily, a schedule that balances structure with growing choice, and teachers who teach only this age group — and chose to.',
-    points: [
-      'Advisory groups of eight, meeting daily; advisory is the first call home',
-      'Algebra pathways, laboratory science, and a choice of Spanish, French or Latin',
-      'Design and engineering studio, robotics, and an outdoor education week each year',
-      'Main entry point: Grade 6, with limited places in Grades 7–8',
-    ],
-    next: 'Grade 6 applicants spend a visit day with current students in the spring.',
-  },
-  upper: {
-    id: 'upper',
-    label: 'Upper School',
-    grades: 'Grades 9 – 12',
-    head: 'Dr. Rachel Donovan, Head of Upper School',
-    img: U('photo-1523240795612-9a054b0db644'),
-    alt: 'Upper School students studying together',
-    intro:
-      'The Upper School is a college-preparatory program with the expectations — and the support — to match. Students choose from more than 90 courses, work closely with faculty advisors, and begin college counseling in Grade 9, four full years before they leave.',
-    points: [
-      'More than 90 courses, including 18 Advanced Placement courses and a senior Capstone',
-      'College counseling begins in Grade 9; one counselor for every 38 seniors',
-      'Independent study, global travel, and a required community engagement project',
-      'Main entry point: Grade 9, with limited places in Grades 10–11',
-    ],
-    next: 'Grade 9 applicants interview with a member of the Upper School faculty.',
+  team: {
+    src: U('photo-1522071820081-009f0129c71c', 1200),
+    alt: 'Colleagues reviewing data together at a table',
   },
 }
 
-export const ACADEMICS = {
+export const HERO = {
+  eyebrow: 'Sustainability consultancy — Austin, Texas',
+  headline: 'Know your footprint. Then cut it, line by line.',
+  sub: 'Northgrove helps US companies measure their carbon emissions properly, report them credibly, and reduce the ones that matter — in that order. No offsets first. No claims we cannot show the working for.',
+  primaryCta: 'Book a consultation',
+  secondaryCta: 'Estimate your footprint',
+  note: 'A working session, not a sales call. Bring your utility bills if you have them.',
+}
+
+export const PROBLEM = {
+  eyebrow: 'The problem',
+  heading: 'Most corporate climate claims fail at the same place: the numbers underneath them.',
   intro:
-    'One curriculum, PreK through Grade 12, planned as a single course of study. What begins with phonics and number sense in the Lower School ends with Advanced Placement courses, independent research and a senior Capstone — with each division building deliberately on the one before.',
-  departments: [
-    { name: 'English', text: 'Literature and writing in every grade, with a seminar-style discussion program from Grade 7.' },
-    { name: 'Mathematics', text: 'From number sense to AP Calculus and Statistics, with placement by readiness, not age alone.' },
-    { name: 'Science', text: 'Laboratory science every year from Grade 5; AP Biology, Chemistry, Physics and Environmental Science.' },
-    { name: 'History & Social Sciences', text: 'United States and world history, economics, government, and a Grade 11 research seminar.' },
-    { name: 'World Languages', text: 'Spanish, French and Latin, with immersion travel in the Upper School.' },
-    { name: 'Computer Science & Engineering', text: 'Programming from Grade 6; robotics, design engineering and AP Computer Science.' },
-  ],
-  collegeCounseling:
-    'College counseling at Northgrove is a four-year program, not a senior-year scramble. Counselors meet students from Grade 9, run evening programs for parents on testing and financial aid, and know each senior\u2019s file personally. In the last five years, Northgrove graduates have enrolled at the colleges and universities below, among others.',
-  matriculation: [
-    'Vanderbilt University', 'University of Tennessee', 'Belmont University', 'Rhodes College',
-    'University of Georgia', 'Georgia Tech', 'Duke University', 'Wake Forest University',
-    'College of William & Mary', 'University of Virginia', 'Emory University', 'Tulane University',
-    'Boston University', 'Northeastern University', 'University of Michigan', 'Oberlin College',
+    'Regulators, enterprise customers and investors now ask for the same thing — an emissions inventory that holds up to scrutiny. Many companies discover, usually at the worst moment, that theirs does not.',
+  points: [
+    {
+      title: 'Disclosure is no longer optional',
+      body: 'Large buyers increasingly require emissions data from suppliers, and US reporting rules keep tightening around what companies must disclose. A spreadsheet assembled the week before a deadline is not a reporting system.',
+    },
+    {
+      title: 'Estimates dressed up as measurements',
+      body: 'Spend-based guesses and industry averages have a place in a first pass. Presented as a finished inventory, they unravel under audit — and take the claims built on them down too.',
+    },
+    {
+      title: 'Reductions nobody can prove',
+      body: 'Switching a tariff or buying certificates is easy to announce and hard to evidence. Without a measured baseline, a company cannot show what actually changed, or defend the claim that it did.',
+    },
   ],
 }
 
-export const ARTS_ATHLETICS = {
-  arts: {
-    title: 'The Arts',
-    text: 'Every Northgrove student makes art and performs. Visual art, orchestra, band, choir and theater run in every division, with three mainstage productions, two gallery exhibitions and more than thirty concerts and performances each year.',
-    points: ['Orchestra, band and choir from Grade 4', 'Theater productions in Middle and Upper School', 'A dedicated arts center with gallery space'],
-  },
-  athletics: {
-    title: 'Athletics',
-    text: 'Northgrove fields 38 teams in 18 sports across Middle and Upper School. Roughly four out of five students play at least one sport each year, coached by faculty who teach in our classrooms during the day.',
-    points: ['18 interscholastic sports, Grades 6–12', 'No-cut policy in Middle School athletics', 'Recent state titles in cross country, swimming and girls\u2019 soccer'],
-  },
-}
-
-export const STUDENT_LIFE = {
-  intro:
-    'Students are known here — by their teachers, their advisors and their counselors. That is not a slogan; it is a structure, and it is how we keep students safe, well and ready to learn.',
+export const SERVICES = {
+  eyebrow: 'Services',
+  heading: 'Four services. One sequence: measure, report, reduce, then say so.',
   items: [
     {
-      title: 'Advisory',
-      text: 'Every student in Grades 5–12 belongs to an advisory group of eight to ten students with one faculty advisor, meeting daily in Middle School and twice weekly in Upper School. Advisors know their students\u2019 courses, activities and families.',
+      id: 'accounting',
+      title: 'Carbon accounting & ESG reporting',
+      summary: 'A defensible Scope 1, 2 and 3 inventory, built from your actual activity data.',
+      detail:
+        'We collect utility, fuel, travel, procurement and waste data at source, apply current emission factors, and document every assumption. The output is an inventory your finance team can reconcile and an auditor can follow — plus reporting aligned to the frameworks your customers and regulators actually ask for.',
+      deliverables: ['Scope 1–3 emissions inventory', 'Documented methods & factor sources', 'Disclosure-ready reporting pack'],
     },
     {
-      title: 'Counseling & Wellness',
-      text: 'Two full-time school counselors and a school nurse staff the Wellness Office. Counselors teach a health and human development curriculum, meet students individually, and work with parents and outside providers when a student needs more support.',
+      id: 'strategy',
+      title: 'Decarbonization strategy',
+      summary: 'A reduction plan ranked by tonnes, cost and feasibility — not by what is easiest to announce.',
+      detail:
+        'With a real baseline in place, we model reduction levers across energy, fleet, buildings and supply chain, and sequence them into a plan with owners, dates and expected tonnes attached. Targets are set against the baseline we measured, so progress can be checked rather than asserted.',
+      deliverables: ['Ranked reduction roadmap', 'Costed measures with expected tonnes', 'Target-setting support'],
     },
     {
-      title: 'Campus Safety',
-      text: 'A secure single-entry campus during school hours, a staffed front office, background-checked employees and volunteers, and emergency plans reviewed each semester with local first responders. Families are notified of any safety concern through the parent portal and by text alert.',
+      id: 'energy',
+      title: 'Renewable energy transition',
+      summary: 'Practical routes off fossil energy: efficiency first, then electrification, then procurement.',
+      detail:
+        'We assess where energy is actually used, find the waste, and evaluate on-site generation, green tariffs and power purchase agreements on evidence — including what each option does and does not let you claim. Procurement comes last in the sequence, on purpose.',
+      deliverables: ['Energy use assessment', 'Electrification & efficiency plan', 'Procurement options appraisal'],
     },
     {
-      title: 'Clubs & Activities',
-      text: 'More than forty clubs — robotics, debate, mock trial, student government, service council, literary magazine — meet during the school day, so every student can take part regardless of the ride home.',
+      id: 'supply-chain',
+      title: 'Circular supply chains',
+      summary: 'Supplier emissions and material loops, worked on with the suppliers you already have.',
+      detail:
+        'Scope 3 is usually the largest share and the worst data. We help you move key suppliers from spend-based estimates to reported data, and redesign material flows — reuse, repair, take-back, recycled inputs — where the numbers show they matter.',
+      deliverables: ['Supplier data programme', 'Hotspot analysis by category', 'Circularity pilot design'],
     },
   ],
 }
 
-export const ADMISSIONS = {
+export const PROCESS = {
+  eyebrow: 'How it works',
+  heading: 'A fixed sequence, because the order is the credibility.',
   steps: [
     {
-      n: '1', title: 'Inquire',
-      text: 'Complete the short inquiry form so we can send you our viewbook, invite you to admission events, and open your application account.',
-      action: 'Start an Inquiry',
+      title: 'Measure',
+      weeks: 'Weeks 1–6',
+      body: 'We build the inventory from source data and document the method. You see the working, including the gaps.',
     },
     {
-      n: '2', title: 'Visit',
-      text: 'Tour the campus on a school morning, attend an Open House, or meet us at an evening information session. Tours are scheduled online and led by our admission team and student ambassadors.',
-      action: 'Schedule a Tour',
+      title: 'Report',
+      weeks: 'Weeks 6–10',
+      body: 'The inventory becomes reporting your board, customers and regulators can rely on — with limitations stated plainly.',
     },
     {
-      n: '3', title: 'Apply',
-      text: 'Submit the online application with teacher recommendations, school records and, for Grades 6–12, ISEE or SSAT scores. Applicants and parents interview with a member of the admission team.',
-      action: 'How to Apply',
+      title: 'Reduce',
+      weeks: 'From week 8',
+      body: 'The costed roadmap turns into projects with owners and dates, tracked against the baseline we measured.',
+    },
+    {
+      title: 'Re-measure',
+      weeks: 'Annually',
+      body: 'Each year the inventory is rebuilt on the same method, so claimed reductions are demonstrated, not declared.',
     },
   ],
-  keyDates: [
-    { event: 'Application opens', date: 'September 1, 2026' },
-    { event: 'Fall Open House', date: 'October 18, 2026' },
-    { event: 'Winter Open House', date: 'December 6, 2026' },
-    { event: 'Application deadline (all grades)', date: 'January 15, 2027' },
-    { event: 'Financial aid application deadline', date: 'January 15, 2027' },
-    { event: 'Admission decisions released', date: 'March 10, 2027' },
-    { event: 'Enrollment contracts due', date: 'March 24, 2027' },
-  ],
-  entryPoints: 'Main entry points are PreK, Kindergarten, Grade 6 and Grade 9. Applications for other grades are welcomed and are considered as places become available.',
-  tuition: [
-    { band: 'Lower School · PreK–Kindergarten', amount: '$24,800' },
-    { band: 'Lower School · Grades 1–5', amount: '$27,300' },
-    { band: 'Middle School · Grades 6–8', amount: '$29,600' },
-    { band: 'Upper School · Grades 9–12', amount: '$31,900' },
-  ],
-  tuitionNote:
-    'Tuition for 2026–27 includes lunch, textbooks, a school-issued device from Grade 5, class trips and field studies. It does not include optional bus transportation, after-school care, or private music lessons.',
-  aid: {
-    text:
-      'Financial aid at Northgrove is need-based. Awards are grants — they are not loans, and they never have to be repaid. Applying for financial aid does not affect an admission decision: the Admission Committee and the Financial Aid Committee work independently.',
-    facts: [
-      { value: '24%', label: 'of students receive financial aid' },
-      { value: '$14,200', label: 'average financial aid grant' },
-      { value: '$2.2M', label: 'financial aid budget, 2026–27' },
-    ],
-    note:
-      'Families apply for aid through our secure online aid application by January 15, the same date as the admission application. Aid also applies, at the same percentage, to bus transportation, after-school care and school trips.',
-  },
 }
 
-export const STORIES = [
-  {
-    quote: 'By October of freshman year, our daughter\u2019s advisor knew her better than her middle school teachers had in three years. That is why we came, and it is exactly what happened.',
-    who: 'Margaret Ellis',
-    role: 'Parent, Class of 2028',
-  },
-  {
-    quote: 'The college counselors started with who I am, not where I should apply. I ended up at a school I had never heard of in ninth grade, and it fits me perfectly.',
-    who: 'Daniel Osei',
-    role: 'Class of 2024',
-  },
-  {
-    quote: 'I teach here because the classes are small enough that no one can hide — including from their own potential. My students would tell you the same.',
-    who: 'Ms. Laura Bennett',
-    role: 'Upper School English',
-  },
-]
-
-export const CALENDAR = [
-  { date: 'Aug 19, 2026', event: 'First day of school' },
-  { date: 'Oct 18, 2026', event: 'Fall Open House (admission)' },
-  { date: 'Nov 25–27, 2026', event: 'Thanksgiving break — no classes' },
-  { date: 'Dec 18, 2026 – Jan 4, 2027', event: 'Winter break' },
-  { date: 'Mar 12–19, 2027', event: 'Spring break' },
-  { date: 'May 28, 2027', event: 'Commencement, Class of 2027' },
-]
-
-export const NEWS = [
-  {
-    date: 'November 14, 2026',
-    title: 'Robotics team advances to the state championship',
-    text: 'The Upper School robotics team placed first in its regional qualifying tournament and will compete at the state championship in February — the program\u2019s third trip in four years.',
-  },
-  {
-    date: 'November 6, 2026',
-    title: 'Fall play: Our Town, November 19–21',
-    text: 'The Upper School theater program presents Thornton Wilder\u2019s Our Town in the Arts Center. Admission is free for Northgrove families; seating is reserved online.',
-  },
-  {
-    date: 'October 24, 2026',
-    title: 'Fifth graders publish the fall issue of The Grove Journal',
-    text: 'The Lower School\u2019s student newspaper — reported, written and illustrated entirely by fifth graders — is out, with interviews from the kitchen staff to the Head of School.',
-  },
-]
-
-export const GIVING = {
-  text:
-    'Tuition covers most, but not all, of what a Northgrove education costs. The Northgrove Fund — our annual giving program — closes that gap each year and directly supports financial aid, faculty salaries and the programs on this page. Last year, 78% of Northgrove parents contributed, at every level of giving.',
+export const APPROACH = {
+  eyebrow: 'Our approach',
+  heading: 'Measurement first. Claims last.',
+  intro:
+    'Our character is simple to state and slower to practise: we would rather help a client publish a smaller number they can defend than a larger one they cannot. That discipline shapes every engagement.',
+  principles: [
+    {
+      title: 'Show the working',
+      body: 'Every figure we deliver carries its data source, emission factor and assumptions. If a number cannot be traced, it does not go in the report.',
+    },
+    {
+      title: 'Say what is estimated',
+      body: 'Estimates are labelled as estimates, with the plan to replace them with measured data. Uncertainty is stated, not smoothed over.',
+    },
+    {
+      title: 'Reductions before offsets',
+      body: 'We do not lead with offset purchases. Residual emissions are addressed only after the reduction roadmap is under way, and are reported separately — never netted silently into the inventory.',
+    },
+    {
+      title: 'No claim without a baseline',
+      body: 'If we did not measure the starting point, we will not write the announcement about the improvement. Clients hear this from us early, and in writing.',
+    },
+  ],
 }
 
-export const FAQS = [
-  {
-    q: 'What are the main entry points, and can we apply for other grades?',
-    a: 'PreK, Kindergarten, Grade 6 and Grade 9 are our main entry points. We welcome applications for every grade and fill places in other grades as they become available.',
-  },
-  {
-    q: 'Does applying for financial aid affect admission?',
-    a: 'No. Admission and financial aid decisions are made by separate committees. Families who may need aid at any point during their child\u2019s time at Northgrove are encouraged to apply in the first year.',
-  },
-  {
-    q: 'What testing is required?',
-    a: 'Applicants to Grades 6–12 submit ISEE or SSAT scores. Younger applicants take part in a classroom visit and a short readiness assessment with our Lower School teachers. There is no testing for PreK.',
-  },
-  {
-    q: 'Do you offer transportation and after-school care?',
-    a: 'Yes. Bus routes serve the greater Nashville area, and after-school care runs until 6:00 p.m. for Lower and Middle School students. Financial aid applies to both at the same percentage as tuition aid.',
-  },
-  {
-    q: 'How do parents stay in touch with the school?',
-    a: 'Through the parent portal — grades, attendance, calendar, billing and messages from teachers and advisors — and through advisor conferences each fall and spring.',
-  },
-]
+export const ESTIMATOR = {
+  eyebrow: 'Footprint estimator',
+  heading: 'A rough first number, in about a minute.',
+  intro:
+    'This estimator gives a planning-level range for a small or mid-sized business, using simplified emission factors. It is an estimate — not an inventory, and not a substitute for one. Its job is to show you roughly where your emissions sit, and what to do first.',
+  sectors: [
+    { id: 'professional', label: 'Professional services / office', perEmployee: 2.8 },
+    { id: 'technology', label: 'Technology', perEmployee: 2.4 },
+    { id: 'retail', label: 'Retail', perEmployee: 5.1 },
+    { id: 'hospitality', label: 'Hospitality & food service', perEmployee: 6.9 },
+    { id: 'logistics', label: 'Logistics & warehousing', perEmployee: 10.6 },
+    { id: 'manufacturing', label: 'Light manufacturing', perEmployee: 13.8 },
+  ],
+  factorsNote:
+    'Method: operations = employees × sector intensity (t CO₂e per employee per year); electricity = annual kWh × 0.386 kg CO₂e per kWh (US grid average); flights = round trips × 0.42 t CO₂e (average domestic round trip). The range shown is ±30%, reflecting estimation uncertainty.',
+}
 
-export const POLICIES = [
-  { name: 'Student & Family Handbook', note: 'PDF · 2026–27' },
-  { name: 'Admission & Financial Aid Policy', note: 'PDF' },
-  { name: 'Student Safety & Reporting Policy', note: 'PDF' },
-  { name: 'Non-Discrimination Policy', note: 'PDF' },
-  { name: 'Accessibility Statement', note: 'Web page' },
-]
+export const WORK = {
+  eyebrow: 'Selected work',
+  heading: 'The kinds of engagements we run.',
+  intro:
+    'Northgrove is a new practice, and we describe our work by type rather than by borrowed logos. These are the engagement shapes we are built for.',
+  items: [
+    {
+      sector: 'Regional logistics operator',
+      scope: 'First Scope 1–3 inventory',
+      body: 'Fleet fuel, warehouse energy and subcontracted freight measured from source records, replacing a spend-only estimate the company could not defend to its largest customer.',
+      image: 'logistics',
+    },
+    {
+      sector: 'Multi-site retailer',
+      scope: 'Energy transition programme',
+      body: 'Store-by-store energy assessment across an estate, efficiency measures sequenced first, then a procurement appraisal for the remaining load.',
+      image: 'solar',
+    },
+    {
+      sector: 'Professional services firm',
+      scope: 'Disclosure-ready reporting',
+      body: 'An inventory and reporting pack built to answer enterprise client questionnaires with traceable figures instead of approximations.',
+      image: 'buildings',
+    },
+  ],
+}
+
+export const INSIGHTS = {
+  eyebrow: 'Insights',
+  heading: 'Notes on doing this properly.',
+  items: [
+    {
+      title: 'Scope 3 is not a reason to wait',
+      meta: 'Methods · 6 min read',
+      body: 'Your largest category is your worst data. That is normal, and it is an argument for starting with a labelled estimate — not for leaving it out.',
+    },
+    {
+      title: 'What an auditor actually checks',
+      meta: 'Reporting · 8 min read',
+      body: 'Traceability beats precision. A figure that can be followed back to a bill, a factor and a stated assumption survives review; a precise-looking one that cannot, does not.',
+    },
+    {
+      title: 'The order of operations for energy',
+      meta: 'Energy · 5 min read',
+      body: 'Efficiency, electrification, then procurement. Buying renewable energy for a building that wastes a third of it is the most expensive sequence available.',
+    },
+  ],
+}
+
+export const TEAM = {
+  eyebrow: 'Team',
+  heading: 'A small team, deliberately.',
+  intro:
+    'Every engagement is led by a principal. We keep the team small so the person who scopes the work is the person who signs the numbers.',
+  members: [
+    {
+      name: 'Maya Lindqvist',
+      role: 'Founder & Principal, Carbon Accounting',
+      body: 'Fifteen years in energy data and corporate reporting. Leads every inventory and signs every methods statement.',
+    },
+    {
+      name: 'Daniel Reyes',
+      role: 'Principal, Decarbonization Strategy',
+      body: 'Former operations engineer. Builds the reduction roadmaps and stays involved while they are delivered.',
+    },
+    {
+      name: 'Priya Nair',
+      role: 'Senior Consultant, Supply Chains',
+      body: 'Works with suppliers on primary data collection and circular material flows, category by category.',
+    },
+    {
+      name: 'Tom Okafor',
+      role: 'Consultant, Energy Transition',
+      body: 'Building energy assessments, electrification plans and procurement appraisals across commercial estates.',
+    },
+  ],
+}
+
+export const FAQ = {
+  eyebrow: 'Questions',
+  heading: 'Asked, and answered straight.',
+  items: [
+    {
+      q: 'How long does a first inventory take?',
+      a: 'Typically six to ten weeks, depending mostly on how quickly source data — utility bills, fuel records, travel and procurement data — can be gathered from your side. We give a firmer timeline after a short scoping call.',
+    },
+    {
+      q: 'We have no data at all. Can we still start?',
+      a: 'Yes. Most first inventories begin with partial records. We measure what exists, estimate the rest with the estimates clearly labelled, and leave you a data-collection routine so the second year is measured, not guessed.',
+    },
+    {
+      q: 'Do you sell carbon offsets?',
+      a: 'No. We do not sell offsets and take no commission on them. Where a client chooses to address residual emissions, we help evaluate options — after reductions are under way, and reported separately from the inventory.',
+    },
+    {
+      q: 'Will our numbers survive an audit or a customer review?',
+      a: 'That is the standard we build to: every figure traceable to a source, a factor and a documented assumption. We cannot guarantee a third party’s conclusion, but we can guarantee the working is there to be examined.',
+    },
+    {
+      q: 'What does an engagement cost?',
+      a: 'It depends on scope — a single-site inventory and a multi-site group programme are different pieces of work. We scope on the consultation call and give a fixed price in writing before any work begins. No hourly meter running.',
+    },
+  ],
+}
+
+export const CONTACT = {
+  eyebrow: 'Start',
+  heading: 'Start with the measurement.',
+  body: 'Book a 30-minute consultation. We will talk through what you are being asked to report, what data you have, and what a first inventory would involve — and tell you plainly if you do not need us yet.',
+  cta: 'Book a consultation',
+}

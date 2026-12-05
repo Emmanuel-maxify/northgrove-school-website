@@ -1,41 +1,51 @@
-# Northgrove School — Website
+# Northgrove — Sustainability Consultancy Website
 
-Website for Northgrove School, a fictional American independent day school
-(PreK–Grade 12, Nashville, Tennessee), built with **React 18 + Vite**.
-All people, dates, tuition figures and contact details are the school's own
-consistent placeholder content for demonstration, written to the pattern of
-professional US independent-school websites. Research basis:
-`~/workspace/design-expert-training/12-american-school-website-research.md`
-(Harvard-Westlake, Sidwell Friends, Lakeside, Georgetown Day, Phillips Exeter,
-Dalton, Finalsite) and playbooks 09–11 in the same folder.
+Website for Northgrove, a fictional sustainability consultancy based in
+Austin, Texas, built with **React 18 + Vite**. All people, engagements,
+figures and contact details are the brand's own consistent placeholder
+content for this concept site; nothing describes a real company or client.
 
-## Run locally
+Northgrove helps US companies measure and cut their carbon footprint and
+build credible climate programmes: carbon accounting & ESG reporting,
+decarbonization strategy, renewable energy transition, and circular
+supply chains. The brand's character is measurement-first credibility —
+no greenwashing, estimates labelled as estimates, claims last.
+
+## Design
+
+- **Navbar (owner-directed):** a single minimal row — wordmark left, five
+  links, one CTA ("Book a consultation"). Transparent over the hero, then
+  a paper/blur background on scroll, with active-section highlighting.
+  No utility bar, no portal links, no stacked rows. Mobile: one clean
+  menu panel under the same row.
+- **Identity:** contour-ring mark (measurement, not a leaf cliché);
+  Instrument Serif display + Archivo text; deep forest ink `#132019`,
+  warm paper `#f6f3ec`, bone `#eae4d3`, one chartreuse accent `#c9da6b`,
+  clay `#9c4416` for small labels. Body text 18.5px / 1.65.
+- **Contrast (computed, WCAG AA):** body text on paper 13.4:1; muted
+  `#45564b` on paper 7.1:1 (6.2:1 on bone); clay on paper 5.8:1; paper
+  on ink 15.2:1; muted-light `#bfcab9` on ink 9.9:1; ink on chartreuse
+  11.0:1. Every text pairing passes AA.
+- **Signature interaction:** a working carbon-footprint estimator
+  (sector, employees, electricity, flights → estimated t CO₂e range,
+  breakdown and recommended first steps), clearly labelled as an
+  estimate. Arithmetic lives in `src/lib/estimate.js`.
+- **Booking:** consultations book through the owner's Calendly
+  ("Book a consultation") via `src/lib/calendly.js`.
+
+## Structure
+
+- `src/data/content.js` — all content, centralised.
+- `src/components/` — one component per section (Navbar, Hero, Problem,
+  Services, Process, Estimator, Approach, Work, Insights, Team, Faq,
+  Contact, Footer, BrandMark).
+- `src/lib/` — Calendly helper, estimator logic, scroll-reveal hook.
+- `src/App.jsx` — page assembly only.
+
+## Run
+
 ```bash
 npm install
 npm run dev     # local development
 npm run build   # production build to dist/
-npm run preview # preview the production build
 ```
-
-## Structure
-- `src/data/content.js` — all content (school details, divisions, academics,
-  admissions steps/dates/tuition/aid, calendar, news, FAQs, images).
-- `src/components/` — one component per section; `src/App.jsx` only assembles.
-- `src/lib/calendly.js` — tour booking via the owner's Calendly
-  ("Schedule a Tour" opens calendly.com/emmanuelblue123/30min).
-- `src/lib/useReveal.js` — scroll-reveal enhancement; content is visible
-  without it and it disables itself under prefers-reduced-motion.
-
-## Design system
-- **Pattern, not a concept device:** photography-led hero, utility bar with
-  portals/calendar/giving, persistent Inquire / Schedule a Tour / Apply
-  actions, divisions (Lower/Middle/Upper), published tuition with financial
-  aid, college counseling & matriculation, Fast Facts — as researched.
-- **Type:** Source Serif 4 (display) + Public Sans (text), body 18.5px/1.65.
-- **Colour:** Northgrove navy #1b2a4a, cardinal #8c1d2f, warm paper #faf8f4.
-  All text pairings computed to WCAG AA (see the table in src/styles.css).
-- **Signature interaction:** the Division Explorer (Divisions.jsx) — full
-  tab semantics with roving tabindex and Arrow/Home/End keys; it serves
-  admissions (division, program, entry points, next step, tour booking).
-- Retired components (DoorFinder, JourneyFinder, BrandMark) remain as stubs
-  because the GitHub snapshot push cannot delete files; nothing imports them.

@@ -1,51 +1,40 @@
-import { NAV_ITEMS, PORTALS, SCHOOL } from '../data/content'
+import { COMPANY, NAV_ITEMS } from '../data/content'
 import { openCalendly } from '../lib/calendly'
-import { Crest } from './Navbar'
+import BrandMark from './BrandMark'
 
 export default function Footer() {
   return (
-    <footer id="footer-contact" className="site-footer">
+    <footer className="footer" id="footer-contact">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <p className="footer-logo"><Crest /> Northgrove School</p>
-          <address>
-            {SCHOOL.address.map((line) => <span key={line}>{line}<br /></span>)}
-          </address>
+          <p className="footer-mark">
+            <BrandMark size={30} />
+            <span>{COMPANY.name}</span>
+          </p>
+          <p className="footer-tag">{COMPANY.tagline}</p>
           <p>
-            <a href={SCHOOL.phoneHref}>{SCHOOL.phone}</a><br />
-            <a href={`mailto:${SCHOOL.officeEmail}`}>{SCHOOL.officeEmail}</a>
+            {COMPANY.address.map((line) => (
+              <span key={line} className="footer-line">{line}</span>
+            ))}
           </p>
         </div>
-        <nav aria-label="Footer">
-          <h3>Explore</h3>
-          <ul>
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}><a href={item.href}>{item.label}</a></li>
-            ))}
-          </ul>
+        <nav className="footer-nav" aria-label="Footer">
+          <p className="footer-heading">Explore</p>
+          {NAV_ITEMS.map((item) => (
+            <a key={item.id} href={item.href}>{item.label}</a>
+          ))}
+          <a href="#contact" onClick={openCalendly}>Book a consultation</a>
         </nav>
-        <nav aria-label="Community">
-          <h3>Community</h3>
-          <ul>
-            {PORTALS.map((p) => (
-              <li key={p.label}><a href={p.href}>{p.label}</a></li>
-            ))}
-            <li><a href="#student-life">Counseling &amp; Wellness</a></li>
-            <li><a href="#academics">College Counseling</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h3>Admissions</h3>
-          <p>
-            <a href={SCHOOL.admissionsPhoneHref}>{SCHOOL.admissionsPhone}</a><br />
-            <a href={`mailto:${SCHOOL.admissionsEmail}`}>{SCHOOL.admissionsEmail}</a>
-          </p>
-          <p>{SCHOOL.officeHours}</p>
-          <a className="btn btn-light" href="#visit" onClick={openCalendly}>Schedule a Tour</a>
+        <div className="footer-contact">
+          <p className="footer-heading">Contact</p>
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+          <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+          <p>{COMPANY.location}</p>
         </div>
       </div>
       <div className="wrap footer-base">
-        <p>© 2026 Northgrove School. Northgrove admits students of any race, color, national and ethnic origin to all the rights, privileges, programs and activities generally accorded or made available to students at the school.</p>
+        <p>© {new Date().getFullYear()} {COMPANY.name}. {COMPANY.descriptor}.</p>
+        <p>Carbon, measured properly.</p>
       </div>
     </footer>
   )

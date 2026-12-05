@@ -1,63 +1,84 @@
-import { useState } from 'react'
-import { NAV_ITEMS, PORTALS, SCHOOL } from '../data/content'
+import { useEffect, useState } from 'react'
+import { COMPANY, NAV_ITEMS } from '../data/content'
 import { openCalendly } from '../lib/calendly'
+import BrandMark from './BrandMark'
 
-export function Crest() {
-  return (
-    <svg className="crest" viewBox="0 0 44 52" aria-hidden="true" focusable="false">
-      <path d="M22 1 41 8v18c0 12-8 20-19 25C11 46 3 38 3 26V8Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
-      <path d="M22 11v29M12 23h20" stroke="currentColor" strokeWidth="2.4" />
-      <path d="M12 23c4-1 7-4 8-8M32 23c-4-1-7-4-8-8" fill="none" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  )
-}
-
+// Minimal single-row navbar — the deliberate opposite of the previous
+// version's stacked utility bar + crowded multi-row nav.
+// One row: wordmark left, five links, one CTA. Transparent over the hero;
+// on scroll it gains a solid paper background, blur and a hairline border.
+// Active section is tracked with IntersectionObserver. Mobile gets a
+// simple full-width menu panel under the same single row.
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const close = () => setOpen(false)
+  const [active, setActive] = useState('')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((i) => document.getElementById(i.id)).filter(Boolean)
+    if (!('IntersectionObserver' in window) || sections.length === 0) return
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <header className="site-header">
-      <div className="utility-bar">
-        <div className="wrap utility-in">
-          <p className="utility-school">{SCHOOL.tagline} · {SCHOOL.location}</p>
-          <nav aria-label="Quick links">
-            <ul className="utility-links">
-              {PORTALS.map((p) => (
-                <li key={p.label}><a href={p.href}>{p.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
-      <div className="main-bar">
-        <div className="wrap main-in">
-          <a className="brand" href="#top" onClick={close} aria-label="Northgrove School — home">
-            <Crest />
-            <span className="brand-text">
-              <span className="brand-name">Northgrove</span>
-              <span className="brand-sub">School · Est. 1964</span>
-            </span>
+    <header className={`nav${scrolled || open ? ' nav--solid' : ''}`}>
+      <div className="nav-inner">
+        <a className="nav-brand" href="#top" aria-label={`${COMPANY.name} — home`}>
+          <BrandMark size={32} />
+          <span className="nav-wordmark">{COMPANY.name}</span>
+        </a>
+        <nav className="nav-links" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={active === item.id ? 'is-active' : ''}
+              aria-current={active === item.id ? 'true' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <a className="btn btn--nav" href="#contact" onClick={openCalendly}>
+            Book a consultation
           </a>
           <button
-            className="menu-btn" type="button" aria-expanded={open}
-            aria-controls="primary-nav" onClick={() => setOpen(!open)}
+            className="nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
           >
-            {open ? 'Close' : 'Menu'}
+            <span aria-hidden="true">{open ? '✕' : '☰'}</span>
           </button>
-          <nav id="primary-nav" className={open ? 'primary-nav open' : 'primary-nav'} aria-label="Primary">
-            <ul className="nav-list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}><a href={item.href} onClick={close}>{item.label}</a></li>
-              ))}
-            </ul>
-            <div className="nav-actions">
-              <a className="btn btn-ghost" href="#admissions" onClick={close}>Inquire</a>
-              <a className="btn btn-solid" href="#visit" onClick={(e) => { close(); openCalendly(e) }}>Schedule a Tour</a>
-              <a className="btn btn-accent" href="#admissions" onClick={close}>Apply</a>
-            </div>
-          </nav>
         </div>
       </div>
+      {open && (
+        <nav id="mobile-menu" className="nav-mobile" aria-label="Mobile">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.id} href={item.href} onClick={() => setOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+          <a href="#contact" onClick={(e) => { setOpen(false); openCalendly(e) }}>
+            Book a consultation
+          </a>
+        </nav>
+      )}
     </header>
   )
 }
