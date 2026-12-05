@@ -32,7 +32,7 @@ export default function Academics() {
         </div>
 
         <div className="panel">
-          <img src={s.img} alt={s.alt} />
+          <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
           <div className="panel-body">
             <h3>{s.title}</h3>
             <p>{s.text}</p>

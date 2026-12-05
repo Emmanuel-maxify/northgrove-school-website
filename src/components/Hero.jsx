@@ -22,7 +22,7 @@ export default function Hero() {
           </p>
         </div>
         <div className="hero-photo">
-          <img src={IMAGES.hero.src} alt={IMAGES.hero.alt} />
+          <img src={IMAGES.hero.src} alt={IMAGES.hero.alt} fetchPriority="high" decoding="async" />
         </div>
       </div>
     </section>

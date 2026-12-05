@@ -22,7 +22,7 @@ export default function Welcome() {
         <p className="eyebrow">From the Head of School</p>
         <h2>A welcome from <em>Mrs Okonkwo</em></h2>
         <div className="welcome-grid">
-          <img src={IMAGES.head.src} alt={IMAGES.head.alt} />
+          <img src={IMAGES.head.src} alt={IMAGES.head.alt} loading="lazy" decoding="async" />
           <div>
             <p>Choosing a school is one of the most important decisions a family makes, and I am glad you are taking the time to learn about ours.</p>
             <p>
