@@ -233,3 +233,65 @@ footer li a{display:inline-flex;align-items:center;min-height:32px}
 footer .brand-text{color:#fff}
 footer .brand-text small{color:#a9bdac}
 footer .brand-mark{background:rgba(255,255,255,.08)}
+
+/* ---------- Playful layer (Dribbble kids-school references, adapted) ----------
+   Borrowed: bright multi-hue energy, organic/blob shapes, doodle accents,
+   cheerful stage cards. Deliberately concentrated in the hero and the
+   Early Years presentation, then maturing through Canopy to Summit so a
+   3–18 school stays credible to senior parents and pupils.
+   Colour discipline (computed, WCAG AA): bright hues are decoration or
+   fills carrying dark pine text; any coloured TEXT uses the darkened
+   stage accents — sun-dark #8a5608 (5.7:1 on paper), leaf-dark #14632e
+   (6.8:1), summit blue #124e9d (7.5:1). Coral is decoration only. */
+:root{
+  --sun:#f1a112; --leaf:#359b4f; --sky:#2f7fd0; --coral:#e13f18;
+  --early:#8a5608; --primary-g:#14632e; --secondary-b:#124e9d;
+  --tint-sun:#fdeec9; --tint-leaf:#dff2e2; --tint-sky:#ddebfb;
+}
+.hero{position:relative}
+.doodle{position:absolute;pointer-events:none;z-index:0}
+.doodle-sun{top:138px;right:3.5%;width:76px;height:76px}
+.doodle-squiggle{left:2%;top:158px;width:190px;height:21px}
+.doodle-star{left:44%;bottom:210px;width:42px;height:42px;transform:rotate(12deg)}
+@media(max-width:1180px){.doodle-squiggle,.doodle-star{display:none}}
+@media(max-width:700px){.doodle-sun{width:52px;height:52px;top:126px;right:5%}}
+.hero .wrap{position:relative;z-index:1}
+.hero-photo{border-radius:120px 44px 120px 44px;border:6px solid #fff}
+.hero-wave{display:block;width:100%;height:56px;margin-top:52px}
+/* Hero journey strip becomes three cheerful stage cards that mature:
+   Seedling tilts and glows, Canopy settles, Summit sits straight. */
+.hero-path{border-top:0;margin-top:54px;padding:0 0 6px;gap:18px}
+.hero-path::before{display:none}
+.hero-path li{padding:24px 22px 20px;border-radius:26px}
+.hero-path li::before{top:22px;left:auto;right:20px;border:0;width:15px;height:15px}
+.stage-early{background:var(--tint-sun);transform:rotate(-1.2deg)}
+.stage-early b{color:var(--early)} .stage-early::before{background:var(--sun)}
+.stage-primary{background:var(--tint-leaf);transform:rotate(.5deg)}
+.stage-primary b{color:var(--primary-g)} .stage-primary::before{background:var(--leaf)}
+.stage-secondary{background:var(--tint-sky)}
+.stage-secondary b{color:var(--secondary-b)} .stage-secondary::before{background:var(--sky)}
+@media(max-width:700px){
+  .hero-path li::before{top:22px;left:auto;right:20px}
+  .stage-early,.stage-primary{transform:none}
+}
+/* Academics: stage theming. Early Years gets the roundest, sunniest panel;
+   the panel straightens as the stage matures. */
+.panel{--stage:var(--gold2)}
+.panel[data-stage="early"]{--stage:var(--early);border-radius:38px;background:#fff8e6}
+.panel[data-stage="primary"]{--stage:var(--primary-g);border-radius:30px 30px 30px 6px}
+.panel[data-stage="secondary"]{--stage:var(--secondary-b)}
+.panel-body li::before{background:var(--stage)}
+.tab[data-stage="early"][aria-selected="true"]{background:var(--early);border-color:var(--early)}
+.tab[data-stage="primary"][aria-selected="true"]{background:var(--primary-g);border-color:var(--primary-g)}
+.tab[data-stage="secondary"][aria-selected="true"]{background:var(--secondary-b);border-color:var(--secondary-b)}
+/* Journey Finder: chips and result take the stage's bright colour with
+   dark pine text (sun 7.7:1, leaf 4.7:1, sky-bright 7.3:1 on the brights). */
+.chip-early[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--pine2)}
+.chip-primary[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--pine2)}
+.chip-secondary[aria-pressed="true"]{background:#6cb2f5;border-color:#6cb2f5;color:var(--pine2)}
+.journey-result[data-stage="early"] .journey-year{color:var(--sun)}
+.journey-result[data-stage="primary"] .journey-year{color:#7ac74f}
+.journey-result[data-stage="secondary"] .journey-year{color:#8fc3f7}
+.journey-result[data-stage="early"] img{border-radius:52px 52px 52px 10px}
+.journey-card{border-radius:32px}
+.brand-mark{border-radius:18px 18px 18px 6px}

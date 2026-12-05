@@ -37,7 +37,7 @@ export default function Academics() {
             <button
               key={key}
               ref={(el) => { tabRefs.current[key] = el }}
-              className="tab" role="tab" id={`tab-${key}`}
+              className="tab" data-stage={key} role="tab" id={`tab-${key}`}
               aria-selected={stage === key} aria-controls={`panel-${key}`}
               tabIndex={stage === key ? 0 : -1}
               onClick={() => setStage(key)}
@@ -47,7 +47,7 @@ export default function Academics() {
           ))}
         </div>
 
-        <div className="panel" role="tabpanel" id={`panel-${stage}`} aria-labelledby={`tab-${stage}`}>
+        <div className="panel" data-stage={stage} role="tabpanel" id={`panel-${stage}`} aria-labelledby={`tab-${stage}`}>
           <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
           <div className="panel-body">
             <h3>{s.title}</h3>

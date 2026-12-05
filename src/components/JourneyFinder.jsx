@@ -37,7 +37,7 @@ export default function JourneyFinder() {
             <p id="age-scale" className="age-scale"><span>Age 3</span><span>Age 11</span><span>Age 18</span></p>
             <div className="age-chips" role="group" aria-label="Choose a stage">
               {AGE_GUIDE.map((g) => (
-                <button key={g.stage} type="button" className="chip"
+                <button key={g.stage} type="button" className={`chip chip-${g.stage}`}
                   aria-pressed={guide.stage === g.stage}
                   onClick={() => setAge(g.ages[0])}>
                   {STAGES[g.stage].label}
@@ -51,7 +51,7 @@ export default function JourneyFinder() {
             </ol>
           </div>
 
-          <div className="journey-result" aria-live="polite">
+          <div className="journey-result" data-stage={guide.stage} aria-live="polite">
             <img src={stage.img} alt={stage.alt} loading="lazy" decoding="async" />
             <div className="journey-result-body">
               <h3>{stage.title}</h3>
