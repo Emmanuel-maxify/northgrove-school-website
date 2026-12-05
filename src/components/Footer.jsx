@@ -11,7 +11,7 @@ export default function Footer() {
             <a className="brand" href="#top">
               <BrandMark />
               <span className="brand-text">
-                northgrove<small>School · Lekki, Lagos · Est. 2009</small>
+                Northgrove<small>School · Lekki, Lagos · Est. 2009</small>
               </span>
             </a>
             <p style={{ marginTop: 14 }}>

@@ -18,7 +18,7 @@ export const SCHOOL = {
 
 export const NAV_ITEMS = [
   { href: '#welcome', label: 'Welcome', id: 'welcome' },
-  { href: '#journey', label: 'Find a Place', id: 'journey' },
+  { href: '#doors', label: 'Open a Door', id: 'doors' },
   { href: '#academics', label: 'Academics', id: 'academics' },
   { href: '#admissions', label: 'Admissions', id: 'admissions' },
   { href: '#dates', label: 'Term Dates', id: 'dates' },
@@ -41,7 +41,8 @@ export const IMAGES = {
 export const STAGES = {
   early: {
     label: 'Early Years · 3–5',
-    title: 'Seedling Grove — Early Years',
+    title: 'Early Years',
+    door: 'The Clay Door',
     img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80',
     alt: 'Young Nigerian children learning together in an Early Years classroom',
     text: 'A gentle, play-rich start to school life, following the Early Years Foundation Stage approach within the Nigerian context.',
@@ -53,7 +54,8 @@ export const STAGES = {
   },
   primary: {
     label: 'Primary · 6–11',
-    title: 'Canopy Grove — Primary',
+    title: 'Primary',
+    door: 'The Teal Door',
     img: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1200&q=80',
     alt: 'Primary pupils in class, hands up to answer a question',
     text: 'Strong foundations in literacy and numeracy, a broad curriculum, and the confidence that comes from being known well.',
@@ -65,7 +67,8 @@ export const STAGES = {
   },
   secondary: {
     label: 'Secondary · 12–18',
-    title: 'Summit Grove — Secondary',
+    title: 'Secondary',
+    door: 'The Violet Door',
     img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
     alt: 'Secondary students studying together',
     text: 'Scholarship with a human face: excellent examination outcomes, close mentoring, and preparation for university and life beyond school.',
@@ -77,7 +80,7 @@ export const STAGES = {
   },
 }
 
-// Journey Finder — maps a child's age to a stage, entry point and next step.
+// Door Finder — maps a child's age to a stage, entry point and next step.
 // Ages and stage names mirror STAGES above; nothing here adds new claims.
 export const AGE_GUIDE = [
   {

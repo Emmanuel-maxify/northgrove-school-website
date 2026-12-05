@@ -45,7 +45,7 @@ export default function Navbar() {
           <a className="brand" href="#top" aria-label="Northgrove School — home">
             <BrandMark />
             <span className="brand-text">
-              northgrove<small>School · Lekki, Lagos · Est. 2009</small>
+              Northgrove<small>School · Lekki, Lagos · Est. 2009</small>
             </span>
           </a>
 

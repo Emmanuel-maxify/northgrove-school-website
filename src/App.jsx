@@ -1,7 +1,7 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Welcome from './components/Welcome'
-import JourneyFinder from './components/JourneyFinder'
+import DoorFinder from './components/DoorFinder'
 import Academics from './components/Academics'
 import Admissions from './components/Admissions'
 import { TermDates, Safeguarding, News, Faq } from './components/InfoSections'
@@ -21,7 +21,7 @@ export default function App() {
       <main id="top" tabIndex={-1}>
         <Hero />
         <Welcome />
-        <JourneyFinder />
+        <DoorFinder />
         <Academics />
         <Admissions />
         <TermDates />

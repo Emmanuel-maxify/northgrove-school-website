@@ -5,7 +5,7 @@ export default function Visit() {
     <section id="visit" style={{ background: 'var(--paper2)' }}>
       <div className="wrap">
         <p className="eyebrow">Visit Us</p>
-        <h2>Book a visit on <em>Calendly</em></h2>
+        <h2>Book a visit on Calendly</h2>
         <p className="lede">
           Choose a date and time that suits your family. Visits last about 45 minutes, children are
           welcome, and the Admissions Office receives your booking immediately.

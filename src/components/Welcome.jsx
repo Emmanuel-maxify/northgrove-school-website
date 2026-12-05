@@ -20,9 +20,11 @@ export default function Welcome() {
     <section className="welcome" id="welcome">
       <div className="wrap">
         <p className="eyebrow">From the Head of School</p>
-        <h2>A welcome from <em>Mrs Okonkwo</em></h2>
+        <h2>A welcome from Mrs Okonkwo</h2>
         <div className="welcome-grid">
-          <img src={IMAGES.head.src} alt={IMAGES.head.alt} loading="lazy" decoding="async" />
+          <div className="arch-frame">
+            <img src={IMAGES.head.src} alt={IMAGES.head.alt} loading="lazy" decoding="async" />
+          </div>
           <div>
             <p>Choosing a school is one of the most important decisions a family makes, and I am glad you are taking the time to learn about ours.</p>
             <p>
@@ -42,6 +44,7 @@ export default function Welcome() {
         <div className="values">
           {VALUES.map((v) => (
             <div className="value" key={v.title}>
+              <span className="value-arch" aria-hidden="true" />
               <h3>{v.title}</h3>
               <p>{v.text}</p>
             </div>

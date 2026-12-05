@@ -5,7 +5,7 @@ export function TermDates() {
     <section id="dates">
       <div className="wrap">
         <p className="eyebrow">Term Dates</p>
-        <h2>Term dates <em>2026/27</em></h2>
+        <h2>Term dates 2026/27</h2>
         <table aria-label="Term dates 2026/27" style={{ maxWidth: 760 }}>
           <tbody>
             <tr><th>Term</th><th>Begins</th><th>Ends</th></tr>
@@ -31,7 +31,7 @@ export function Safeguarding() {
     >
       <div className="wrap">
         <p className="eyebrow">Safeguarding</p>
-        <h2>Keeping every child <em>safe</em></h2>
+        <h2>Keeping every child safe</h2>
         <div className="two">
           <div>
             <p style={{ color: 'var(--grey)' }}>
@@ -69,7 +69,7 @@ export function News() {
     <section id="news">
       <div className="wrap">
         <p className="eyebrow">News &amp; Events</p>
-        <h2>Life at <em>Northgrove</em></h2>
+        <h2>Life at Northgrove</h2>
         <div className="news-grid">
           {NEWS.map((n) => (
             <article className="news" key={n.title}>
@@ -89,7 +89,7 @@ export function Faq() {
     <section id="faq">
       <div className="wrap">
         <p className="eyebrow">Questions</p>
-        <h2>Frequently asked <em>questions</em></h2>
+        <h2>Frequently asked questions</h2>
         <div style={{ marginTop: 28 }}>
           {FAQS.map((f) => (
             <details key={f.q}>

@@ -24,11 +24,12 @@ export default function Academics() {
       <div className="wrap">
         <div className="reveal">
           <p className="eyebrow">Academics</p>
-          <h2>Three stages, <em>one curriculum journey</em></h2>
+          <h2>What happens behind each door</h2>
           <p className="lede">
-            Children join us at three and leave us at eighteen. Each stage has its own head, its own
-            part of the school — our Seedling, Canopy and Summit Groves — and a curriculum designed
-            for that age, building step by step on the stage before.
+            Children join us at three and leave us at eighteen. Each stage has its own head,
+            its own classrooms and its own door — Clay for Early Years, Teal for Primary,
+            Violet for Secondary — and a curriculum designed for that age, building on the
+            stage before.
           </p>
         </div>
 
@@ -48,9 +49,11 @@ export default function Academics() {
         </div>
 
         <div className="panel" data-stage={stage} role="tabpanel" id={`panel-${stage}`} aria-labelledby={`tab-${stage}`}>
-          <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
+          <div className="arch-frame">
+            <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
+          </div>
           <div className="panel-body">
-            <h3>{s.title}</h3>
+            <h3>{s.title} <span className="panel-door">· {s.door}</span></h3>
             <p>{s.text}</p>
             <ul>{s.list.map((item) => <li key={item}>{item}</li>)}</ul>
             <a className="btn" href="#visit" onClick={openCalendly}>Book a visit</a>

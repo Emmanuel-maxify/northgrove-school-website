@@ -20,7 +20,7 @@ export default function Admissions() {
     <section id="admissions" style={{ background: 'var(--paper2)' }}>
       <div className="wrap">
         <p className="eyebrow">Admissions</p>
-        <h2>Joining <em>Northgrove</em></h2>
+        <h2>Joining Northgrove</h2>
         <div className="two">
           <div>
             <ol className="steps">

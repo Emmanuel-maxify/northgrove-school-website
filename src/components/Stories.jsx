@@ -9,7 +9,7 @@ export default function Stories() {
     <section className="stories" id="stories">
       <div className="wrap">
         <p className="eyebrow">Parent Voices</p>
-        <h2>What our parents <em style={{ color: '#f2c078' }}>say</em></h2>
+        <h2>What our parents say</h2>
         <div className="tabs" role="tablist" aria-label="Parent stories">
           {STORIES.map((s, i) => (
             <button
