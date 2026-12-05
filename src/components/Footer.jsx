@@ -1,5 +1,6 @@
 import { SCHOOL } from '../data/content'
 import { openCalendly } from '../lib/calendly'
+import BrandMark from './BrandMark'
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="foot-grid">
           <div>
             <a className="brand" href="#top">
-              <span className="brand-mark">N</span>
+              <BrandMark />
               <span className="brand-text">
                 northgrove<small>School · Lekki, Lagos · Est. 2009</small>
               </span>

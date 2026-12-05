@@ -1,48 +1,64 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { STAGES } from '../data/content'
 import { openCalendly } from '../lib/calendly'
 
+const KEYS = Object.keys(STAGES)
+
 export default function Academics() {
   const [stage, setStage] = useState('early')
+  const tabRefs = useRef({})
   const s = STAGES[stage]
 
-  return (
-    <section id="academics">
-      <div className="wrap">
-        <p className="eyebrow">Academics</p>
-        <h2>One school, <em>three stages</em></h2>
-        <p className="lede">
-          Children join us at three and leave us at eighteen. Each stage has its own head, its own
-          part of the school — our Seedling, Canopy and Summit Groves — and a curriculum designed
-          for that age.
-        </p>
+  const onKeyDown = (e) => {
+    const i = KEYS.indexOf(stage)
+    let next = null
+    if (e.key === 'ArrowRight') next = KEYS[(i + 1) % KEYS.length]
+    if (e.key === 'ArrowLeft') next = KEYS[(i - 1 + KEYS.length) % KEYS.length]
+    if (e.key === 'Home') next = KEYS[0]
+    if (e.key === 'End') next = KEYS[KEYS.length - 1]
+    if (next) { e.preventDefault(); setStage(next); tabRefs.current[next]?.focus() }
+  }
 
-        <div className="tabs" role="tablist" aria-label="School stages">
-          {Object.entries(STAGES).map(([key, value]) => (
+  return (
+    <section id="academics" className="academics">
+      <div className="wrap">
+        <div className="reveal">
+          <p className="eyebrow">Academics</p>
+          <h2>Three stages, <em>one curriculum journey</em></h2>
+          <p className="lede">
+            Children join us at three and leave us at eighteen. Each stage has its own head, its own
+            part of the school — our Seedling, Canopy and Summit Groves — and a curriculum designed
+            for that age, building step by step on the stage before.
+          </p>
+        </div>
+
+        <div className="tabs" role="tablist" aria-label="School stages" onKeyDown={onKeyDown}>
+          {KEYS.map((key) => (
             <button
               key={key}
-              className="tab"
-              role="tab"
-              aria-selected={stage === key}
+              ref={(el) => { tabRefs.current[key] = el }}
+              className="tab" role="tab" id={`tab-${key}`}
+              aria-selected={stage === key} aria-controls={`panel-${key}`}
+              tabIndex={stage === key ? 0 : -1}
               onClick={() => setStage(key)}
             >
-              {value.label}
+              {STAGES[key].label}
             </button>
           ))}
         </div>
 
-        <div className="panel">
+        <div className="panel" role="tabpanel" id={`panel-${stage}`} aria-labelledby={`tab-${stage}`}>
           <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
           <div className="panel-body">
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <ul>{s.list.map((item) => <li key={item}>{item}</li>)}</ul>
-            <a className="btn" href="#visit" onClick={openCalendly}>Book a visit ↗</a>
+            <a className="btn" href="#visit" onClick={openCalendly}>Book a visit</a>
           </div>
         </div>
 
-        <div className="results">
-          <h3 style={{ marginBottom: 8 }}>Examination results</h3>
+        <div className="results reveal">
+          <h3>Examination results, in context</h3>
           <p>
             In 2026, <b>94% of our WAEC entries were graded A1–C6</b>, and all Secondary pupils who
             sat Cambridge Checkpoint assessments achieved scores at or above the international

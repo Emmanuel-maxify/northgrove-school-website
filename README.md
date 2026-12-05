@@ -18,7 +18,8 @@ Import this repository in Vercel (framework preset: Vite, build command `npm run
 - **Content (standard school conventions):** Head's welcome, Vision/Mission/Values, Academics by stage with exam results in context, Admissions (3 steps, named officer, key dates, fees explained — schedule on request), Term Dates, Safeguarding with named DSL, Policies, News, Parent Voices, FAQ.
 - **Images:** Nigerian/African pupils and staff (stock photography).
 - **Booking:** Calendly — popup widget on every "Book a visit" button and an inline Calendly embed in the Visit section. Bookings use the owner's own Calendly account — the "30 Minute Meeting" event type (`https://calendly.com/emmanuelblue123/30min`), set as `CALENDLY_URL` in `src/data/content.js`.
-- **Type:** Bricolage Grotesque / Newsreader / Karla, body text 18.5px for parent readability.
+- **Type:** Fraunces (display) / Atkinson Hyperlegible (body), body text 18.5px for parent readability.
+- **Revamp (MUSE Master Training Framework):** central idea "One journey, known at every step" (age 3→18) — a journey-path device (rising line, three stage dots) in the brand mark, hero and admissions steps; signature **Journey Finder** (`JourneyFinder.jsx`): pick a child's age to see their stage, entry point, what to bring and next step, then book that stage's visit via Calendly. No new dependencies — motion is CSS + an IntersectionObserver reveal hook (`src/lib/useReveal.js`), disabled under reduced-motion and never hiding content if JS fails.
 
 Content is illustrative/concept content.
 
@@ -37,12 +38,15 @@ northgrove-school-website/
     │   └── content.js          # ALL site content: school details, nav, images,
     │                           # stages, stories, term/key dates, news, FAQs, policies
     ├── lib/
-    │   └── calendly.js         # Calendly popup helper with new-tab fallback
+    │   ├── calendly.js         # Calendly popup helper with new-tab fallback
+    │   └── useReveal.js        # Scroll-reveal hook (no dependency, reduced-motion safe)
     └── components/
         ├── Navbar.jsx          # Utility bar + glass nav, active-section highlight,
         │                       # scroll shadow, mobile hamburger menu
         ├── Hero.jsx
         ├── Welcome.jsx         # Head's welcome + Vision/Mission/Values
+        ├── JourneyFinder.jsx   # Signature interaction: age → stage, entry, next step
+        ├── BrandMark.jsx       # Original SVG journey-path mark (nav + footer)
         ├── Academics.jsx       # Stage explorer (tabs) + examination results
         ├── Admissions.jsx      # Steps, fees note, key dates, admissions contact card
         ├── InfoSections.jsx    # TermDates, Safeguarding, News, Faq

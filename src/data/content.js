@@ -18,6 +18,7 @@ export const SCHOOL = {
 
 export const NAV_ITEMS = [
   { href: '#welcome', label: 'Welcome', id: 'welcome' },
+  { href: '#journey', label: 'Find a Place', id: 'journey' },
   { href: '#academics', label: 'Academics', id: 'academics' },
   { href: '#admissions', label: 'Admissions', id: 'admissions' },
   { href: '#dates', label: 'Term Dates', id: 'dates' },
@@ -75,6 +76,29 @@ export const STAGES = {
     ],
   },
 }
+
+// Journey Finder — maps a child's age to a stage, entry point and next step.
+// Ages and stage names mirror STAGES above; nothing here adds new claims.
+export const AGE_GUIDE = [
+  {
+    ages: [3, 4, 5], stage: 'early', year: 'Nursery – Reception',
+    entry: 'September entry, with settling-in visits in the preceding June.',
+    next: 'Book a visit and bring your child — Early Years tours run on ordinary mornings so you can see play and phonics as they happen.',
+    bring: 'Birth certificate and immunisation record (copies are fine at this stage).',
+  },
+  {
+    ages: [6, 7, 8, 9, 10, 11], stage: 'primary', year: 'Primary 1 – Primary 6',
+    entry: 'September entry; mid-year places are offered where a class has space.',
+    next: 'Book a visit, then apply — your child spends a taster morning with their year group and completes a short, age-appropriate assessment.',
+    bring: "Copies of your child's last two school reports, where available.",
+  },
+  {
+    ages: [12, 13, 14, 15, 16, 17, 18], stage: 'secondary', year: 'JSS 1 – SS 3',
+    entry: 'Main entry at 11+ and 13+ (see key dates); other years where places allow.',
+    next: 'Book a visit, then apply — assessment days run in January and offers are issued in February for the following September.',
+    bring: "Copies of your child's last two school reports and a character reference from their current school.",
+  },
+]
 
 export const STORIES = [
   {
