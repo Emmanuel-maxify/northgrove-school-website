@@ -1,0 +1,32 @@
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Welcome from './components/Welcome'
+import Academics from './components/Academics'
+import Admissions from './components/Admissions'
+import { TermDates, Safeguarding, News, Faq } from './components/InfoSections'
+import Stories from './components/Stories'
+import Visit from './components/Visit'
+import Footer from './components/Footer'
+
+// Page assembly only — all content lives in src/data/content.js
+// and each section is its own component under src/components/.
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <main id="top">
+        <Hero />
+        <Welcome />
+        <Academics />
+        <Admissions />
+        <TermDates />
+        <Safeguarding />
+        <News />
+        <Stories />
+        <Faq />
+        <Visit />
+      </main>
+      <Footer />
+    </>
+  )
+}
