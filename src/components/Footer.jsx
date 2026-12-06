@@ -44,6 +44,7 @@ export default function Footer() {
       <div className="wrap footer-base">
         <p>© {new Date().getFullYear()} {COMPANY.name}. {COMPANY.descriptor}.</p>
         <p>Carbon, measured properly.</p>
+        <p>Created by <a href="https://mirellix.vercel.app">Mirellix</a></p>
         <a className="footer-top" href="#top">Back to top ↑</a>
       </div>
     </footer>
